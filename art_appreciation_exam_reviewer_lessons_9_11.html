@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Appreciation Exam Reviewer — Lessons 9–11</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    .blur-meaning {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .blur-meaning:hover,
+    .blur-meaning.revealed {
+      filter: blur(0);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Art Appreciation Reviewer</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Lessons 9–11 &bull; Short Notes + 50-Item Exam</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl shrink-0" role="tablist">
+        <button id="tab-review" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+          <span>Review</span>
+        </button>
+        <button id="tab-flashcards" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Flashcards</span>
+          <span class="sm:hidden">Cards</span>
+        </button>
+        <button id="tab-quiz" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>50-Item Quiz</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: STUDY REVIEWER ==================== -->
+    <section id="view-review" class="space-y-6">
+      <!-- Hero Progress Strip -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300 bg-white/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Quick-Memorize Guide
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Lessons 9, 10 &amp; 11 Exam Reviewer</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              Short, punchy definitions built for fast recall. Check off each card as you memorize it, then take the 50-item multiple choice exam.
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 min-w-[220px] shrink-0 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-medium text-indigo-200 mb-1.5">
+              <span>Memorized Progress</span>
+              <span id="mastery-text" class="font-bold text-white">0 / 42</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="mastery-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="btn-go-quiz" type="button" class="mt-3 w-full py-2 px-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <span>Start 50-Item Practice Exam</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Study Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row gap-3 lg:items-center justify-between shadow-sm">
+        <div class="flex flex-wrap items-center gap-2" id="review-lesson-filters">
+          <button data-lesson="all" type="button" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">All Lessons (42)</button>
+          <button data-lesson="9" type="button" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">L9: Art History (10)</button>
+          <button data-lesson="10" type="button" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 transition">L10: Art Movements (10)</button>
+          <button data-lesson="11" type="button" class="lesson-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition">L11: Music (22)</button>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <div class="relative flex-1 sm:w-56">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="review-search" type="text" placeholder="Search terms, artists..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <button id="toggle-hide-meanings" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span>Self-Test Blur</span>
+          </button>
+          <button id="btn-reset-mastery" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 hover:text-rose-600 hover:border-rose-200 transition shrink-0" title="Clear memorized checkmarks">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <div id="review-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-6 max-w-2xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Quick-Recall Flashcards</h2>
+          <p class="text-xs text-slate-500">Tap the card or press Space to flip. Test yourself before the 50-item exam.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="fc-lesson-select" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Lessons (42)</option>
+            <option value="9">Lesson 9: Art History</option>
+            <option value="10">Lesson 10: Art Movements</option>
+            <option value="11">Lesson 11: Music</option>
+          </select>
+          <button id="fc-shuffle" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Counter -->
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span id="fc-counter">Card 1 of 42</span>
+        <span id="fc-lesson-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Lesson 9</span>
+      </div>
+
+      <!-- Flip Card -->
+      <div class="perspective-1000">
+        <div id="fc-card" class="flip-card-inner relative w-full min-h-[290px] sm:min-h-[320px] cursor-pointer">
+          <!-- Front -->
+          <div class="flip-face absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span id="fc-front-cat" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Category</span>
+            <h3 id="fc-front-term" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Term</h3>
+            <p class="text-xs text-slate-400 mt-6 flex items-center gap-1.5">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Click card to reveal short meaning
+            </p>
+          </div>
+          <!-- Back -->
+          <div class="flip-face flip-back absolute inset-0 bg-slate-900 text-white rounded-3xl shadow-md p-6 sm:p-8 flex flex-col justify-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">Short Meaning</div>
+            <p id="fc-back-meaning" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            <div class="mt-5 pt-4 border-t border-white/15 space-y-2 text-xs">
+              <div><span class="text-slate-400 font-semibold">Keywords:</span> <span id="fc-back-keywords" class="text-emerald-300 font-medium"></span></div>
+              <div><span class="text-slate-400 font-semibold">Example:</span> <span id="fc-back-example" class="text-slate-200"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button id="fc-prev" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+        </button>
+        <button id="fc-mark-known" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> <span id="fc-known-label">Mark Memorized</span>
+        </button>
+        <button id="fc-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700 flex items-center gap-1.5">
+          Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 50-ITEM PRACTICE EXAM ==================== -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <!-- Quiz Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">50-Item Multiple Choice Exam</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Identification + Situational</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Covers Lesson 9 (Art History), Lesson 10 (Art Movements), and Lesson 11 (Music).</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switch -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+            <button id="mode-practice" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">
+              Instant Feedback
+            </button>
+            <button id="mode-exam" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Exam Mode
+            </button>
+          </div>
+
+          <button id="btn-shuffle-quiz" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+          </button>
+          <button id="btn-reset-quiz" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Layout -->
+      <div id="quiz-active-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <!-- Question Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span id="q-number-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-900 text-white">Question 1 / 50</span>
+                <span id="q-lesson-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Lesson 9</span>
+                <span id="q-type-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Identification</span>
+              </div>
+              <button id="btn-flag-q" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:text-amber-600 hover:border-amber-300 flex items-center gap-1 transition">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i> <span id="flag-label">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5"></h3>
+
+            <!-- Options -->
+            <div id="q-options" class="space-y-2.5"></div>
+
+            <!-- Instant Explanation Box -->
+            <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+
+            <!-- Navigation Footer -->
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="btn-q-prev" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1.5">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="btn-q-next" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-40 flex items-center gap-1.5">
+                  Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+                <button id="btn-submit-exam" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="check-check" class="w-4 h-4"></i> Finish &amp; Score
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar (1-50) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator (1–50)</h4>
+            <span id="q-answered-count" class="text-xs font-bold text-indigo-600">0 / 50 Answered</span>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div id="q-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="q-nav-grid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 gap-1.5"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-300 inline-block"></span> Answered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-amber-400 inline-block"></span> Flagged</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Quiz Results Panel -->
+      <div id="quiz-results-panel" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span id="res-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-2">Exam Complete</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Your Score: <span id="res-score" class="text-indigo-600">0 / 50</span></h3>
+              <p id="res-message" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-retake-exam" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retake 50-Item Exam
+              </button>
+              <button id="btn-back-to-review" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="notebook-pen" class="w-4 h-4"></i> Review Notes
+              </button>
+            </div>
+          </div>
+
+          <!-- Score Breakdown Cards -->
+          <div id="res-breakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-6 border-t border-slate-100"></div>
+        </div>
+
+        <!-- Answer Key Review -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h4 class="text-base font-bold text-slate-900">Full Answer Key &amp; Explanations</h4>
+            <div class="flex items-center gap-2">
+              <button data-rfilter="all" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All (50)</button>
+              <button data-rfilter="wrong" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Wrong Only</button>
+              <button data-rfilter="correct" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Correct Only</button>
+            </div>
+          </div>
+          <div id="res-answer-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SHORT, EASY-TO-MEMORIZE STUDY REVIEWER DATA (42 CARDS)
+    // =========================================================================
+    const STUDY_CARDS = [
+      // ---------------- LESSON 9: ART HISTORY (10) ----------------
+      {
+        id: "l9-1",
+        lesson: 9,
+        category: "Art History Basics",
+        term: "Art History Guiding Questions",
+        meaning: "4 key questions used to study any artwork: (1) When, where, and why it was made; (2) Its art style; (3) What inspired the artist; (4) Its impact on art history.",
+        keywords: "Context • Style • Influences • Impact",
+        example: "Featured work: Portrait of Dora Maar by Pablo Picasso"
+      },
+      {
+        id: "l9-2",
+        lesson: 9,
+        category: "Ancient Periods",
+        term: "Prehistoric Art (30,000–2,000 B.C.)",
+        meaning: "Early human art from Paleolithic, Mesolithic, and Neolithic eras made for survival, hunting, rituals, communication, and shelter.",
+        keywords: "Charcoal, blood, stone • Functional & ritual",
+        example: "Font-de-Gaume 'Two Reindeer' (France), Sulawesi hand stencils (Indonesia), Altamira Bison, Venus figurines, petroglyphs"
+      },
+      {
+        id: "l9-3",
+        lesson: 9,
+        category: "Ancient Periods",
+        term: "Art of Early Civilizations (2,500–500 B.C.)",
+        meaning: "Advanced handmade crafts, temples, and early writing created by Sumerian, Akkadian, Babylonian, Assyrian, and Persian cultures.",
+        keywords: "Cuneiform • Hammurabi Code • Bronze & clay",
+        example: "Cuneiform clay tablet (3100–3000 B.C.E.) recording beer rations in Mesopotamia (read top-to-bottom, right-to-left)"
+      },
+      {
+        id: "l9-4",
+        lesson: 9,
+        category: "Ancient Periods",
+        term: "Egyptian Art (5,000–332 B.C.)",
+        meaning: "Symmetric funerary art with side-profile figures, no perspective, and size showing importance—paired with hieroglyphs and 6 symbolic colors.",
+        keywords: "Size = Importance • Profile view • 6 colors",
+        example: "Egyptian Book of the Dead: Anubis weighing a heart against the feather of Ma'at (truth & justice); Pyramids & Sphinx"
+      },
+      {
+        id: "l9-5",
+        lesson: 9,
+        category: "Classical Periods",
+        term: "Greek Art (1,000–0 B.C.)",
+        meaning: "Perfected, idealized human beauty inspired by athletics and mastery of anatomy across Geometric, Archaic, Classical, and Hellenistic periods.",
+        keywords: "Aesthetic idealism • Parian marble • Gold & ivory",
+        example: "Three Goddesses from the East Pediment of the Parthenon ('wet drapery' marble carving)"
+      },
+      {
+        id: "l9-6",
+        lesson: 9,
+        category: "Classical Periods",
+        term: "Roman Art",
+        meaning: "Called themselves 'miserable artists, but great engineers'; excelled in storytelling narrative reliefs and lifelike portraits with psychological depth.",
+        keywords: "Great engineers • Realistic portraits • Narrative reliefs",
+        example: "Augustus of Prima Porta (honoring rulers as divinities; later shifted to Christian art in the Byzantine period)"
+      },
+      {
+        id: "l9-7",
+        lesson: 9,
+        category: "Timeline Transition",
+        term: "Western Tradition & 19th-Century Transition",
+        meaning: "Spans Romanesque, Gothic, Renaissance, Mannerism, Baroque, Rococo, and Neoclassicism (cathedrals & Christian art), shifting in 1854 to Romanticism, Realism, and Pre-Raphaelite.",
+        keywords: "Cathedrals • Renaissance masters • 19th-c. shift",
+        example: "Da Vinci, Donatello, Michelangelo, Raphael, Giotto (Last Supper, David, School of Athens)"
+      },
+      {
+        id: "l9-8",
+        lesson: 9,
+        category: "Modern Era",
+        term: "Modern Art (1870–1960)",
+        meaning: "Experimental, non-traditional art from the 19th to mid-20th century that challenged rules and asked 'What is Art?' and how humans find meaning.",
+        keywords: "Experimental • Conceptual • Impressionism to Pop Art",
+        example: "Joseph Kosuth's One and Three Chairs (1965) — real chair + photo + dictionary definition"
+      },
+      {
+        id: "l9-9",
+        lesson: 9,
+        category: "Present Era",
+        term: "Contemporary Art (1961–Present)",
+        meaning: "Today's art focused on self-expression, mixed/unconventional media, performance, space-transforming installations, art appropriation, and 'art for art's sake.'",
+        keywords: "Mixed media • Installations • Art for art's sake",
+        example: "Jordan Mang-osan (Igorot Cordillera artist) — Solar Pyrography using sunlight and a magnifying glass on wood"
+      },
+      {
+        id: "l9-10",
+        lesson: 9,
+        category: "Cultural Heritage",
+        term: "Preserving Cultural Heritage & SDG 11",
+        meaning: "UN SDG #11 builds inclusive, safe, resilient, sustainable cities; Target 11.4 specifically protects the world's cultural and natural heritage (backed by UNESCO).",
+        keywords: "SDG 11 • Target 11.4 • UNESCO (active pre-2015)",
+        example: "UNESCO World Heritage Sites in the Philippines"
+      },
+
+      // ---------------- LESSON 10: ART MOVEMENTS (10) ----------------
+      {
+        id: "l10-1",
+        lesson: 10,
+        category: "Definition",
+        term: "Art Movement",
+        meaning: "A shared artistic style with a specific goal and philosophy followed by artists in a given period—born organically or around a key leader/institution.",
+        keywords: "Shared philosophy • Specific period • Organic or led",
+        example: "Can last months, years, or decades"
+      },
+      {
+        id: "l10-2",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Naturalism",
+        meaning: "Depicts subjects in their most natural, true-to-life forms; used to describe this lifelike tendency regardless of when the artwork was made.",
+        keywords: "Most natural forms • Any time period",
+        example: "John Constable's The Cornfield (1892, National Gallery London)"
+      },
+      {
+        id: "l10-3",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Humanism",
+        meaning: "Freed artists from clergy/church control and shifted focus toward human life, worldly pleasures, and social values of the 'here and now.'",
+        keywords: "Free from clergy • Here and now • Subject matter",
+        example: "Vitruvian Man (human-centered proportion & focus)"
+      },
+      {
+        id: "l10-4",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Impressionism",
+        meaning: "Started in France (1860s); painted everyday life outdoors to capture fleeting moments and the ever-changing effects of light and color.",
+        keywords: "1860s France • Light & color • Painted outdoors",
+        example: "Impression, Sunrise by Claude Monet"
+      },
+      {
+        id: "l10-5",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Cubism",
+        meaning: "Co-created by Pablo Picasso and Georges Braque to build a brand-new, geometric way of seeing that reflected the modern age.",
+        keywords: "Picasso & Braque • New way of seeing • Modern age",
+        example: "Picasso's Nude, Green Leaves and Bust (sold for a record $106,482,500 in 2010)"
+      },
+      {
+        id: "l10-6",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Fauvism",
+        meaning: "Used radical, unnatural colors straight from the tube with bold brushstrokes and a flat canvas to express raw emotion instead of realism.",
+        keywords: "Unnatural colors • Flat canvas • Paint straight from tube",
+        example: "A Woman with a Hat by Henri Matisse"
+      },
+      {
+        id: "l10-7",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Expressionism",
+        meaning: "Shows inner subjective feelings rather than outer reality by distorting or exaggerating subjects with vivid, shocking colors.",
+        keywords: "Subjective emotion • Distorted forms • Shocking colors",
+        example: "The Scream by Edvard Munch"
+      },
+      {
+        id: "l10-8",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Dadaism",
+        meaning: "Born in Zürich, Switzerland as an anti-WWI, anti-nationalist, anti-authoritarian protest that mocked materialism through wild, diverse art.",
+        keywords: "Zürich • Anti-WWI • Anti-authoritarian • Mockery",
+        example: "Performance art, poetry, collage, photography, sculpture"
+      },
+      {
+        id: "l10-9",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Surrealism",
+        meaning: "1920s Paris movement after WWI tapping dreams, the subconscious, 'super-reality,' and 'psychic automatism'—heavily inspired by Sigmund Freud.",
+        keywords: "1920s Paris • Dreams & Freud • Psychic automatism",
+        example: "Birth of Liquid Desires by Salvador Dalí"
+      },
+      {
+        id: "l10-10",
+        lesson: 10,
+        category: "Art Movements",
+        term: "Pop Art",
+        meaning: "1960s rejection of 1950s Abstract Expressionism that used bright colors, ads, comic books, celebrities, and everyday consumer goods.",
+        keywords: "1960s • Ads & comics • Rejects Abstract Expressionism",
+        example: "Andy Warhol's Campbell's Soup Cans & Marilyn Monroe (1964)"
+      },
+
+      // ---------------- LESSON 11: MUSIC BASICS & ELEMENTS (11) ----------------
+      {
+        id: "l11-1",
+        lesson: 11,
+        category: "Music Basics",
+        term: "Origin of the Word 'Music'",
+        meaning: "Comes from the Greek word 'Mousike' (meaning any of the arts governed by the muses) and the Latin word 'Musika.'",
+        keywords: "Greek: Mousike • Latin: Musika • Muses",
+        example: "Root word for all arts inspired by the Greek muses"
+      },
+      {
+        id: "l11-2",
+        lesson: 11,
+        category: "Music Basics",
+        term: "Definition of Music",
+        meaning: "An art of sound in time that expresses ideas and emotions in significant forms through rhythm, melody, harmony, and color.",
+        keywords: "Sound in time • Ideas & emotions",
+        example: "Combines rhythm, melody, harmony, and tone color"
+      },
+      {
+        id: "l11-3",
+        lesson: 11,
+        category: "Elements of Music (1/9)",
+        term: "Melody",
+        meaning: "A timely arranged linear sequence of pitched sounds that the listener hears as a single tune or entity.",
+        keywords: "Linear sequence • Main tune • Single entity",
+        example: "The main vocal line you hum from a song"
+      },
+      {
+        id: "l11-4",
+        lesson: 11,
+        category: "Elements of Music (2/9)",
+        term: "Harmony",
+        meaning: "Two or more notes played or sung together at the exact same time.",
+        keywords: "2+ notes together • Simultaneous",
+        example: "Strumming a guitar chord or choir backup vocals"
+      },
+      {
+        id: "l11-5",
+        lesson: 11,
+        category: "Elements of Music (3/9)",
+        term: "Interval",
+        meaning: "The distance in pitch between two notes.",
+        keywords: "Pitch distance • Between 2 notes",
+        example: "Jump from a low C note to a high G note"
+      },
+      {
+        id: "l11-6",
+        lesson: 11,
+        category: "Elements of Music (4/9)",
+        term: "Scales",
+        meaning: "Orderly arranged combinations of pitches going from low to high or from high to low.",
+        keywords: "Orderly pitches • Low-to-high / High-to-low",
+        example: "Do-Re-Mi-Fa-Sol-La-Ti-Do"
+      },
+      {
+        id: "l11-7",
+        lesson: 11,
+        category: "Elements of Music (5/9)",
+        term: "Rhythm",
+        meaning: "Gives a sense of movement in music by organizing the duration of tones and the degree of accent.",
+        keywords: "Sense of movement • Tone duration & accent",
+        example: "Marching drumbeat pattern"
+      },
+      {
+        id: "l11-8",
+        lesson: 11,
+        category: "Elements of Music (6/9)",
+        term: "Tempo",
+        meaning: "The speed of music, measured by the number of beats per minute (BPM).",
+        keywords: "Speed of music • Fast or slow",
+        example: "A slow lullaby vs. a fast dance track"
+      },
+      {
+        id: "l11-9",
+        lesson: 11,
+        category: "Elements of Music (7/9)",
+        term: "Dynamics",
+        meaning: "The degree and variation of volume and force in music—ranging from soft to loud.",
+        keywords: "Volume & force • Soft to loud",
+        example: "Whisper-soft intro building into a loud chorus"
+      },
+      {
+        id: "l11-10",
+        lesson: 11,
+        category: "Elements of Music (8/9)",
+        term: "Texture",
+        meaning: "The number of tones we hear simultaneously, determining the overall thickness or quality of sound in a piece.",
+        keywords: "Simultaneous tones • Overall sound density",
+        example: "Solo voice (thin) vs. full orchestra (thick)"
+      },
+      {
+        id: "l11-11",
+        lesson: 11,
+        category: "Elements of Music (9/9)",
+        term: "Timbre",
+        meaning: "Also called 'tone color'—the unique quality of sound that tells one human voice or instrument apart from another.",
+        keywords: "Tone color • Unique voice/instrument sound",
+        example: "Telling a violin apart from a trumpet playing the same note"
+      },
+
+      // ---------------- LESSON 11: GENRES OF MUSIC (11) ----------------
+      {
+        id: "l11-12",
+        lesson: 11,
+        category: "Genres of Music (1/11)",
+        term: "Rock",
+        meaning: "The most popular genre in history; an umbrella term for many styles united by a strong beat.",
+        keywords: "Most popular • Strong beat • Umbrella term",
+        example: "Elvis Presley ('The King of Rock and Roll') — Hound Dog"
+      },
+      {
+        id: "l11-13",
+        lesson: 11,
+        category: "Genres of Music (2/11)",
+        term: "Jazz",
+        meaning: "Improvisational genre developed by African Americans blending European harmony and African rhythms, featuring syncopation and polyphony.",
+        keywords: "Improvisation • Syncopated rhythms • African American",
+        example: "Louis Armstrong"
+      },
+      {
+        id: "l11-14",
+        lesson: 11,
+        category: "Genres of Music (3/11)",
+        term: "Western Classical",
+        meaning: "Music from Europe, the US, and European-immigrant societies whose distinct sound clearly reveals the historical period it was written in.",
+        keywords: "Europe & US • Distinct period styles",
+        example: "Ludwig van Beethoven"
+      },
+      {
+        id: "l11-15",
+        lesson: 11,
+        category: "Genres of Music (4/11)",
+        term: "Rhythm & Blues (R&B)",
+        meaning: "Born from African American work songs with simple lyrics/tunes; differs from mainstream blues by its dominance of rhythm—spawning soul and funk.",
+        keywords: "Work songs • Dominance of rhythm • Soul & funk",
+        example: "Subgenre of blues & jazz that became its own genre"
+      },
+      {
+        id: "l11-16",
+        lesson: 11,
+        category: "Genres of Music (5/11)",
+        term: "Country",
+        meaning: "Blends musical elements from Ireland, Italy, Germany, and Africa; early instruments were mostly strings, plus the notable exception of the harmonica.",
+        keywords: "String instruments • Harmonica • Multi-country roots",
+        example: "Acoustic guitar, fiddle, banjo, and harmonica"
+      },
+      {
+        id: "l11-17",
+        lesson: 11,
+        category: "Genres of Music (6/11)",
+        term: "Reggae",
+        meaning: "Originated in Jamaica in the late 1960s, went global in the 1970s (Britain, US, Africa), and became widely known as a 'voice of the oppressed.'",
+        keywords: "Late 1960s Jamaica • Voice of the oppressed",
+        example: "Big Mountain (Unity)"
+      },
+      {
+        id: "l11-18",
+        lesson: 11,
+        category: "Genres of Music (7/11)",
+        term: "Hip Hop",
+        meaning: "Also known as rap music; a popular music genre that originated in New York City in the 1970s.",
+        keywords: "Rap music • New York City • 1970s",
+        example: "1970s NYC urban rap culture"
+      },
+      {
+        id: "l11-19",
+        lesson: 11,
+        category: "Genres of Music (8/11)",
+        term: "Electronic",
+        meaning: "Modern genre built on electronic instruments (synthesizer, electric guitar, theremin); popularized as House/Disco among 1970s–80s youth.",
+        keywords: "Synthesizer & theremin • House/Disco • 1970s–80s",
+        example: "Blended into pop, metal, hard rock, and R&B"
+      },
+      {
+        id: "l11-20",
+        lesson: 11,
+        category: "Genres of Music (9/11)",
+        term: "Latino Music",
+        meaning: "Evolved in South/Central America and the Caribbean; includes samba, rumba, salsa, tango, Brazilian bossa nova, and US-blended Tejano.",
+        keywords: "Samba, salsa, tango • Bossa nova • Tejano",
+        example: "Bossa nova (Brazilian jazz subgenre); Tejano (Latin + US)"
+      },
+      {
+        id: "l11-21",
+        lesson: 11,
+        category: "Genres of Music (10/11)",
+        term: "Traditional Oriental",
+        meaning: "Ancient Asian music: Indian Classical is the world's oldest surviving genre (Vedic period), while Chinese and Japanese traditions date to the Middle Ages.",
+        keywords: "Indian Classical = oldest (Vedic) • China/Japan (Middle Ages)",
+        example: "Vedic-era Indian Classical; medieval Chinese & Japanese music"
+      },
+      {
+        id: "l11-22",
+        lesson: 11,
+        category: "Genres of Music (11/11)",
+        term: "Pop Music",
+        meaning: "Asian pop grew in the mid-20th century from Western pop influences brought home by students studying abroad; China once banned it as 'vulgar.'",
+        keywords: "Western influence • Mid-20th c. Asia • Banned in China",
+        example: "Showmanship & Western pop icons (e.g., Michael Jackson)"
+      }
+    ];
+
+    // =========================================================================
+    // 2. 50-ITEM MULTIPLE CHOICE PRACTICE EXAM (IDENTIFICATION + SITUATIONAL)
+    // =========================================================================
+    const QUESTIONS_MASTER = [
+      // ---------------- LESSON 9: ART HISTORY (1–17) ----------------
+      {
+        id: 1, lesson: 9, type: "Identification",
+        q: "Which three sub-periods make up Prehistoric Art (30,000 B.C. – 2,000 B.C.)?",
+        options: [
+          "Paleolithic, Mesolithic, and Neolithic",
+          "Geometric, Archaic, and Classical",
+          "Old, Middle, and New Kingdoms",
+          "Romanesque, Gothic, and Renaissance"
+        ],
+        answer: 0,
+        exp: "Prehistoric Art is divided into three periods: Paleolithic, Mesolithic, and Neolithic."
+      },
+      {
+        id: 2, lesson: 9, type: "Situational",
+        q: "An archaeologist discovers a cave wall in Indonesia covered in negative handprints made by blowing pigment over pressed hands, dated by measuring tiny stalactite-like growths over them. Which prehistoric site is this?",
+        options: [
+          "Font-de-Gaume, France",
+          "Sulawesi, Indonesia",
+          "Altamira, Spain",
+          "Musei Vaticani, Rome"
+        ],
+        answer: 1,
+        exp: "The Sulawesi hand stencils in Indonesia are dated by measuring tiny stalactite-like mineral growths formed over them."
+      },
+      {
+        id: 3, lesson: 9, type: "Identification",
+        q: "Where was the prehistoric cave painting 'Two Reindeer'—created using natural ochre and charcoal on limestone walls—discovered?",
+        options: [
+          "Sulawesi, Indonesia",
+          "Southern Iraq",
+          "Font-de-Gaume, France",
+          "Zürich, Switzerland"
+        ],
+        answer: 2,
+        exp: "'Two Reindeer' is a famous prehistoric cave wall painting from Font-de-Gaume, France."
+      },
+      {
+        id: 4, lesson: 9, type: "Situational",
+        q: "A museum curator shows you a 3100–3000 B.C.E. clay tablet from southern Iraq with wedge-shaped marks grouped into boxes, read top-to-bottom and right-to-left, featuring an upright jar symbol for beer rations. What writing system is this?",
+        options: [
+          "Hieroglyphics",
+          "Cuneiform",
+          "Petroglyphs",
+          "Illuminated manuscript"
+        ],
+        answer: 1,
+        exp: "Cuneiform evolved from pictographs into abstract wedge-like signs; the British Museum tablet records Mesopotamian beer rations."
+      },
+      {
+        id: 5, lesson: 9, type: "Identification",
+        q: "Which group of ancient peoples is specifically listed under the 'Art of Early Civilizations' (2,500 B.C. – 500 B.C.)?",
+        options: [
+          "Greek, Roman, Byzantine, and Gothic",
+          "Sumerian, Akkadian, Babylonian, Assyrian, and Persian",
+          "Egyptian, Nubian, Minoan, and Mycenaean",
+          "Paleolithic, Mesolithic, and Neolithic"
+        ],
+        answer: 1,
+        exp: "Art of Early Civilizations covers Sumerian, Akkadian, Babylonian, Assyrian, and Persian cultures."
+      },
+      {
+        id: 6, lesson: 9, type: "Situational",
+        q: "You are analyzing an ancient wall painting where every figure is drawn in side-profile with no perspective, and the pharaoh is painted three times larger than the servants. Which art period does this belong to?",
+        options: [
+          "Greek Art",
+          "Roman Art",
+          "Egyptian Art",
+          "Modern Art"
+        ],
+        answer: 2,
+        exp: "Egyptian Art always showed figures in side/profile view without perspective, using size to reflect importance rather than actual scale."
+      },
+      {
+        id: 7, lesson: 9, type: "Identification",
+        q: "In the 'Egyptian Book of the Dead: Anubis' papyrus, what is the deceased's heart weighed against on golden scales?",
+        options: [
+          "A gold coin of the Pharaoh",
+          "The feather of Ma'at (truth and justice)",
+          "A clay tablet of Hammurabi",
+          "A piece of Parian marble"
+        ],
+        answer: 1,
+        exp: "Anubis (jackal-headed god of embalming and the afterlife) weighs the deceased's heart against the feather of Ma'at, symbol of truth and justice."
+      },
+      {
+        id: 8, lesson: 9, type: "Identification",
+        q: "What precious material combination is known as 'chryselephantine' in Greek Art?",
+        options: [
+          "Bronze and iron",
+          "Gold and ivory",
+          "Marble and terracotta",
+          "Silver and gemstones"
+        ],
+        answer: 1,
+        exp: "Chryselephantine is a combination of gold and ivory used in prestigious Greek sculptures."
+      },
+      {
+        id: 9, lesson: 9, type: "Situational",
+        q: "A sculptor studies athletic bodies to carve a perfected, idealized marble statue with flowing 'wet drapery' clinging to lifelike anatomical curves rather than showing raw flaws. Which period's aesthetic is the artist following?",
+        options: [
+          "Egyptian Art",
+          "Prehistoric Art",
+          "Greek Art",
+          "Dadaism"
+        ],
+        answer: 2,
+        exp: "Greek Art emphasized high aesthetic idealism, athleticism, mastery of human anatomy, and techniques like 'wet drapery' seen on the Parthenon."
+      },
+      {
+        id: 10, lesson: 9, type: "Identification",
+        q: "Which ancient civilization famously considered themselves 'miserable artists, but great engineers,' yet excelled uniquely in narrative reliefs and realistic portraiture?",
+        options: [
+          "The Greeks",
+          "The Egyptians",
+          "The Romans",
+          "The Sumerians"
+        ],
+        answer: 2,
+        exp: "The Romans saw themselves as 'miserable artists, but great engineers' and stood out for narrative reliefs and realistic, psychologically deep portraits."
+      },
+      {
+        id: 11, lesson: 9, type: "Situational",
+        q: "A marble statue of Emperor Augustus combines an individualized, realistic face with an idealized pose and storytelling reliefs carved on his breastplate to honor imperial power. Which famous artwork is this?",
+        options: [
+          "Three Goddesses of the Parthenon",
+          "Augustus of Prima Porta",
+          "Portrait of Dora Maar",
+          "Venus Figurine"
+        ],
+        answer: 1,
+        exp: "Augustus of Prima Porta (Musei Vaticani, Rome) blends Roman portrait realism with Classical poses and narrative breastplate reliefs."
+      },
+      {
+        id: 12, lesson: 9, type: "Identification",
+        q: "Which artwork by Pablo Picasso is featured on the 'Art History: Guiding Questions' slide?",
+        options: [
+          "Nude, Green Leaves and Bust",
+          "Portrait of Dora Maar",
+          "Les Demoiselles d'Avignon",
+          "Guernica"
+        ],
+        answer: 1,
+        exp: "Portrait of Dora Maar by Pablo Picasso is the featured artwork for the four Art History guiding questions."
+      },
+      {
+        id: 13, lesson: 9, type: "Situational",
+        q: "At a gallery, you see a real wooden folding chair placed between a full-scale photograph of the chair and an enlarged dictionary definition of the word 'chair,' forcing you to ask where 'art' truly lives. Who created this landmark conceptual work?",
+        options: [
+          "Andy Warhol",
+          "Joseph Kosuth",
+          "Jordan Mang-osan",
+          "Claude Monet"
+        ],
+        answer: 1,
+        exp: "Joseph Kosuth's 'One and Three Chairs' (1965) is a landmark Modern/Conceptual Art installation questioning 'What is Art?'"
+      },
+      {
+        id: 14, lesson: 9, type: "Identification",
+        q: "According to the Lesson 9 timeline, what exact years mark the Contemporary Art period?",
+        options: [
+          "1870 – 1960",
+          "1961 – Present",
+          "1854 – 1920",
+          "1900 – 1950"
+        ],
+        answer: 1,
+        exp: "Modern Art spans 1870–1960, while Contemporary Art runs from 1961 to the present."
+      },
+      {
+        id: 15, lesson: 9, type: "Situational",
+        q: "An Igorot artist from the Cordilleras steps outside with a magnifying glass and wooden board, focusing raw sunlight to burn intricate cultural portraits into the wood. Who is this contemporary artist?",
+        options: [
+          "Jordan Mang-osan",
+          "Joseph Kosuth",
+          "Salvador Dalí",
+          "Henri Matisse"
+        ],
+        answer: 0,
+        exp: "Jordan Mang-osan is an Igorot Filipino contemporary artist famous for solar painting (solar pyrography) using sunlight and a magnifying glass."
+      },
+      {
+        id: 16, lesson: 9, type: "Identification",
+        q: "Which specific target under UN Sustainable Development Goal #11 calls for strengthening efforts to protect and safeguard the world's cultural and natural heritage?",
+        options: [
+          "Target 11.1",
+          "Target 11.4",
+          "Target 11.7",
+          "Target 11.9"
+        ],
+        answer: 1,
+        exp: "SDG #11 aims for inclusive, safe, resilient, sustainable cities, and Target 11.4 specifically protects cultural and natural heritage."
+      },
+      {
+        id: 17, lesson: 9, type: "Situational",
+        q: "A museum exhibit combines coffee painting, live dance performance, street graffiti, and room-sized installations guided by the motto 'art for art's sake.' Which art period does this exhibit best represent?",
+        options: [
+          "Roman Art",
+          "Prehistoric Art",
+          "Contemporary Art",
+          "Early Civilizations"
+        ],
+        answer: 2,
+        exp: "Contemporary Art features mixed/unconventional media (coffee/sand painting), performance art, street/graffiti art, installations, and 'art for art's sake.'"
+      },
+
+      // ---------------- LESSON 10: ART MOVEMENTS (18–33) ----------------
+      {
+        id: 18, lesson: 10, type: "Identification",
+        q: "What is an 'art movement' as defined in Lesson 10?",
+        options: [
+          "The physical motion of a brush across a canvas",
+          "A tendency or style of art with a specific objective and philosophy followed by a group of artists during a specific period",
+          "A government law regulating which paintings can be sold at auction",
+          "A museum tour organized chronologically"
+        ],
+        answer: 1,
+        exp: "An art movement is a tendency or style with a specified objective and philosophy adopted by a group of artists during a specific period."
+      },
+      {
+        id: 19, lesson: 10, type: "Situational",
+        q: "A painter carefully paints trees, clouds, sheep, and a countryside road in their most true-to-life, natural forms, just like John Constable's 'The Cornfield.' Which artistic tendency is being shown?",
+        options: [
+          "Naturalism",
+          "Cubism",
+          "Dadaism",
+          "Fauvism"
+        ],
+        answer: 0,
+        exp: "Naturalism represents the artist's orientation toward the most natural forms in their work, exemplified by John Constable's 'The Cornfield.'"
+      },
+      {
+        id: 20, lesson: 10, type: "Situational",
+        q: "During the Renaissance, an artist stops taking orders only from church clergy and starts painting subjects celebrating everyday human life, earthly pleasures, and social values of the 'here and now.' Which movement influenced this shift?",
+        options: [
+          "Surrealism",
+          "Humanism",
+          "Pop Art",
+          "Dadaism"
+        ],
+        answer: 1,
+        exp: "Humanism freed artists from clergy control and emphasized human pleasures and social values of the 'here and now' rather than only the afterlife."
+      },
+      {
+        id: 21, lesson: 10, type: "Identification",
+        q: "Where and when did Impressionism develop?",
+        options: [
+          "Zürich, Switzerland in 1916",
+          "France in the 1860s",
+          "New York City in the 1960s",
+          "London in 1892"
+        ],
+        answer: 1,
+        exp: "Impressionism developed in France in the 1860s, focusing on everyday life and changing light outdoors."
+      },
+      {
+        id: 22, lesson: 10, type: "Situational",
+        q: "Every morning at dawn, Mia sets up her easel outside by the harbor to paint quick brushstrokes of sunlight shimmering on water before the light changes. Which art movement is she practicing?",
+        options: [
+          "Expressionism",
+          "Impressionism",
+          "Cubism",
+          "Naturalism"
+        ],
+        answer: 1,
+        exp: "Impressionists painted outdoors to capture the transient moment and ever-changing effects of light and color (like Monet's 'Impression, Sunrise')."
+      },
+      {
+        id: 23, lesson: 10, type: "Identification",
+        q: "Which artist painted 'Impression, Sunrise'?",
+        options: [
+          "Henri Matisse",
+          "Edvard Munch",
+          "Claude Monet",
+          "John Constable"
+        ],
+        answer: 2,
+        exp: "'Impression, Sunrise' is the iconic Impressionist painting by Claude Monet."
+      },
+      {
+        id: 24, lesson: 10, type: "Identification",
+        q: "Who are the two artists credited with developing Cubism?",
+        options: [
+          "Salvador Dalí and Sigmund Freud",
+          "Pablo Picasso and Georges Braque",
+          "Andy Warhol and Claude Monet",
+          "Edvard Munch and Henri Matisse"
+        ],
+        answer: 1,
+        exp: "Cubism was developed by Pablo Picasso and Georges Braque to create a new way of seeing that reflected the modern age."
+      },
+      {
+        id: 25, lesson: 10, type: "Identification",
+        q: "Which Pablo Picasso painting broke the world auction record in 2010 when it sold for $106,482,500?",
+        options: [
+          "Portrait of Dora Maar",
+          "Nude, Green Leaves and Bust",
+          "Birth of Liquid Desires",
+          "A Woman with a Hat"
+        ],
+        answer: 1,
+        exp: "In 2010, Picasso's 'Nude, Green Leaves and Bust' sold for a world record $106,482,500."
+      },
+      {
+        id: 26, lesson: 10, type: "Situational",
+        q: "Instead of mixing realistic skin tones, Carlo squeezes bright green, orange, and blue paint straight from the tube onto a flat canvas with bold strokes so the unnatural colors carry raw emotion. Which movement matches his style?",
+        options: [
+          "Fauvism",
+          "Naturalism",
+          "Humanism",
+          "Impressionism"
+        ],
+        answer: 0,
+        exp: "Fauvism uses radical, unnatural colors straight from the tube, bold brushstrokes, and a flat canvas for emotional expression (e.g., Matisse's 'A Woman with a Hat')."
+      },
+      {
+        id: 27, lesson: 10, type: "Identification",
+        q: "Who painted the famous Fauvist artwork 'A Woman with a Hat'?",
+        options: [
+          "Pablo Picasso",
+          "Henri Matisse",
+          "Claude Monet",
+          "Georges Braque"
+        ],
+        answer: 1,
+        exp: "'A Woman with a Hat' is a landmark Fauvist painting by Henri Matisse."
+      },
+      {
+        id: 28, lesson: 10, type: "Situational",
+        q: "To show the panic and anxiety of exam week, Ana stretches a figure's face into an exaggerated, wavy distortion under a shocking blood-red sky. Which art movement is she using?",
+        options: [
+          "Naturalism",
+          "Expressionism",
+          "Pop Art",
+          "Humanism"
+        ],
+        answer: 1,
+        exp: "Expressionism depicts subjective inner emotions rather than reality, often distorting or exaggerating subjects with vivid, shocking colors (like Munch's 'The Scream')."
+      },
+      {
+        id: 29, lesson: 10, type: "Identification",
+        q: "Which Expressionist masterpiece was painted by Edvard Munch?",
+        options: [
+          "The Cornfield",
+          "The Scream",
+          "Impression, Sunrise",
+          "Campbell's Soup"
+        ],
+        answer: 1,
+        exp: "'The Scream' by Edvard Munch is the signature Expressionist artwork in Lesson 10."
+      },
+      {
+        id: 30, lesson: 10, type: "Situational",
+        q: "Disgusted by World War I and nationalism, a group of artists in Zürich, Switzerland rejects all leadership and rules, creating absurd collages and performances that mock materialistic society. Which movement is this?",
+        options: [
+          "Dadaism",
+          "Fauvism",
+          "Humanism",
+          "Impressionism"
+        ],
+        answer: 0,
+        exp: "Dadaism began in Zürich, Switzerland as an anti-WWI, anti-authoritarian, anti-nationalist movement mocking materialism."
+      },
+      {
+        id: 31, lesson: 10, type: "Identification",
+        q: "Which psychologist's ideas on psychoanalytic interpretation and the unconscious were strongly embraced by Surrealists?",
+        options: [
+          "Carl Jung",
+          "Sigmund Freud",
+          "B.F. Skinner",
+          "Ivan Pavlov"
+        ],
+        answer: 1,
+        exp: "Surrealists embraced Sigmund Freud's psychoanalytic ideas to unlock dreams, the subconscious, and 'psychic automatism.'"
+      },
+      {
+        id: 32, lesson: 10, type: "Situational",
+        q: "In 1920s Paris, an artist paints bizarre, dreamlike melting forms drawn straight from the subconscious—a 'super-reality' similar to Salvador Dalí's 'Birth of Liquid Desires.' What movement is this?",
+        options: [
+          "Cubism",
+          "Surrealism",
+          "Pop Art",
+          "Naturalism"
+        ],
+        answer: 1,
+        exp: "Surrealism started in 1920s Paris after WWI, focusing on dreams, the subconscious, and 'super-reality,' exemplified by Salvador Dalí."
+      },
+      {
+        id: 33, lesson: 10, type: "Situational",
+        q: "Rejecting the serious Abstract Expressionism of the 1950s, a 1960s artist screen-prints bright comic-book graphics of celebrity faces and supermarket soup cans. Which movement and iconic artist does this describe?",
+        options: [
+          "Pop Art — Andy Warhol",
+          "Fauvism — Henri Matisse",
+          "Dadaism — Georges Braque",
+          "Surrealism — Salvador Dalí"
+        ],
+        answer: 0,
+        exp: "Pop Art rejected 1950s Abstract Expressionism by using bright ads, comics, celebrities, and everyday items—famous in Andy Warhol's 'Campbell's Soup' and 'Marilyn Monroe.'"
+      },
+
+      // ---------------- LESSON 11: ELEMENTS & GENRES OF MUSIC (34–50) ----------------
+      {
+        id: 34, lesson: 11, type: "Identification",
+        q: "The word 'music' comes from the Greek word 'Mousike' (and Latin 'Musika'). What did 'Mousike' originally mean?",
+        options: [
+          "The sound of wooden instruments",
+          "Any of the arts governed by the muses",
+          "A song sung in a religious temple",
+          "The mathematical speed of a heartbeat"
+        ],
+        answer: 1,
+        exp: "In ancient Greece, 'mousike' meant any of the arts governed by the muses."
+      },
+      {
+        id: 35, lesson: 11, type: "Situational",
+        q: "While walking home, you hum the main, catchy linear sequence of pitched notes from your favorite song as a single tune. Which element of music are you humming?",
+        options: [
+          "Harmony",
+          "Melody",
+          "Texture",
+          "Dynamics"
+        ],
+        answer: 1,
+        exp: "Melody is a timely arranged linear sequence of pitched sounds that the listener perceives as a single entity."
+      },
+      {
+        id: 36, lesson: 11, type: "Situational",
+        q: "During band practice, a guitarist strums three different strings at the exact same time to create a rich chord behind the singer. Which element of music is being produced?",
+        options: [
+          "Interval",
+          "Harmony",
+          "Tempo",
+          "Scales"
+        ],
+        answer: 1,
+        exp: "Harmony is two or more notes played together at the same time."
+      },
+      {
+        id: 37, lesson: 11, type: "Identification",
+        q: "Which element of music refers to the distance in pitch between two notes?",
+        options: [
+          "Interval",
+          "Timbre",
+          "Texture",
+          "Rhythm"
+        ],
+        answer: 0,
+        exp: "Interval is the distance in pitch between two notes."
+      },
+      {
+        id: 38, lesson: 11, type: "Situational",
+        q: "Before a choir rehearsal, the vocal coach asks everyone to sing an orderly sequence of pitches stepping smoothly from low to high and back down from high to low. What are they practicing?",
+        options: [
+          "Dynamics",
+          "Timbre",
+          "Scales",
+          "Tempo"
+        ],
+        answer: 2,
+        exp: "Scales are orderly arranged combinations of pitches from low to high or from high to low."
+      },
+      {
+        id: 39, lesson: 11, type: "Identification",
+        q: "Which element of music gives a sense of movement by organizing the duration of tones and the degree of accent?",
+        options: [
+          "Rhythm",
+          "Harmony",
+          "Timbre",
+          "Interval"
+        ],
+        answer: 0,
+        exp: "Rhythm gives a sense of movement and organizes the duration of tones and the degree of accent."
+      },
+      {
+        id: 40, lesson: 11, type: "Situational",
+        q: "A DJ speeds up a track from 90 beats per minute to 130 beats per minute so the crowd dances faster. Which element of music did the DJ change?",
+        options: [
+          "Dynamics",
+          "Tempo",
+          "Timbre",
+          "Texture"
+        ],
+        answer: 1,
+        exp: "Tempo refers to the speed of music, measured by the number of beats per minute."
+      },
+      {
+        id: 41, lesson: 11, type: "Situational",
+        q: "A pianist starts a song with a whisper-soft touch and gradually increases the volume and force until the final chorus booms across the hall. Which element of music is being varied?",
+        options: [
+          "Dynamics",
+          "Scales",
+          "Interval",
+          "Melody"
+        ],
+        answer: 0,
+        exp: "Dynamics refers to the degree and variation of volume and force, from soft to loud."
+      },
+      {
+        id: 42, lesson: 11, type: "Identification",
+        q: "Which element of music refers to the number of tones we are asked to apprehend simultaneously, determining the overall sound quality of a piece?",
+        options: [
+          "Timbre",
+          "Texture",
+          "Rhythm",
+          "Tempo"
+        ],
+        answer: 1,
+        exp: "Texture is the number of tones apprehended simultaneously and determines the overall quality/density of the sound."
+      },
+      {
+        id: 43, lesson: 11, type: "Situational",
+        q: "Even with your eyes closed, you can immediately tell whether a middle C note is being played by a violin, a trumpet, or sung by your best friend. Which element of music allows you to hear this difference?",
+        options: [
+          "Tempo",
+          "Interval",
+          "Timbre",
+          "Dynamics"
+        ],
+        answer: 2,
+        exp: "Timbre (tone color) is the characteristic quality of sound produced by a specific human voice or instrument."
+      },
+      {
+        id: 44, lesson: 11, type: "Identification",
+        q: "Which genre is described in Lesson 11 as 'the most popular genre of music in the history of mankind' and 'a form of music with a strong beat,' symbolized by Elvis Presley?",
+        options: [
+          "Pop",
+          "Rock",
+          "Jazz",
+          "Hip Hop"
+        ],
+        answer: 1,
+        exp: "Rock is described as the most popular genre in history—an umbrella term for music with a strong beat, led by 'The King of Rock and Roll,' Elvis Presley."
+      },
+      {
+        id: 45, lesson: 11, type: "Situational",
+        q: "At a live club, African American musicians improvise solos over syncopated rhythms and European harmonic structures in a polyphonic ensemble, reminiscent of Louis Armstrong. Which genre are they playing?",
+        options: [
+          "Jazz",
+          "Country",
+          "Reggae",
+          "Western Classical"
+        ],
+        answer: 0,
+        exp: "Jazz is an improvisational form developed by African Americans blending European harmony and African rhythms, known for syncopation and Louis Armstrong."
+      },
+      {
+        id: 46, lesson: 11, type: "Identification",
+        q: "What is the primary difference between mainstream blues and Rhythm & Blues (R&B), which later gave birth to soul and funk?",
+        options: [
+          "The use of electronic synthesizers",
+          "The dominance of rhythm",
+          "The absence of lyrics",
+          "The use of the harmonica only"
+        ],
+        answer: 1,
+        exp: "R&B originated from African American work songs, and its primary difference from mainstream blues is the dominance of rhythm."
+      },
+      {
+        id: 47, lesson: 11, type: "Identification",
+        q: "Many early instruments in Country music were string instruments, with which notable non-string exception?",
+        options: [
+          "Theremin",
+          "Harmonica",
+          "Saxophone",
+          "Trumpet"
+        ],
+        answer: 1,
+        exp: "Country music blended European and African influences using mostly string instruments, with the notable exception of the harmonica."
+      },
+      {
+        id: 48, lesson: 11, type: "Situational",
+        q: "A documentary explores a music style born in Jamaica in the late 1960s that spread to Britain, the US, and Africa in the 1970s and became widely perceived as a 'voice of the oppressed.' Which genre is it?",
+        options: [
+          "Hip Hop",
+          "Reggae",
+          "Latino",
+          "Electronic"
+        ],
+        answer: 1,
+        exp: "Reggae originated in Jamaica in the late 1960s and became internationally known in the 1970s as a voice of the oppressed."
+      },
+      {
+        id: 49, lesson: 11, type: "Situational",
+        q: "A music historian is researching the world's oldest surviving musical genre, tracing its roots thousands of years back to the Vedic period. Which genre is she studying?",
+        options: [
+          "Western Classical",
+          "Indian Classical Music (Traditional Oriental)",
+          "Bossa Nova (Latino Music)",
+          "Hip Hop"
+        ],
+        answer: 1,
+        exp: "Under Traditional Oriental music, Indian Classical Music is the oldest surviving musical genre in the world, tracing back to the Vedic period."
+      },
+      {
+        id: 50, lesson: 11, type: "Situational",
+        q: "Which pair correctly matches a music genre with its defining detail from Lesson 11?",
+        options: [
+          "Hip Hop — Originated in Jamaica; Electronic — Uses only acoustic strings",
+          "Latino — Includes samba, salsa, bossa nova & Tejano; Pop in Asia — Once banned in China as 'vulgar'",
+          "Electronic — Originated in the Vedic period; Country — Originated in New York City in the 1970s",
+          "Western Classical — Known for syncopated improvisation; Reggae — Originated in Paris in the 1920s"
+        ],
+        answer: 1,
+        exp: "Latino music includes samba, rumba, salsa, tango, Brazilian bossa nova, and Tejano; Asian pop grew from Western influence and was once banned in China as 'vulgar.'"
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & STORAGE HELPERS
+    // =========================================================================
+    const STORAGE_KEY = "art_app_reviewer_mastery_v1";
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (_) {}
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (_) {}
+    }
+
+    let state = {
+      activeTab: "review", // review | flashcards | quiz
+      reviewLesson: "all",
+      reviewSearch: "",
+      blurMeanings: false,
+
+      // Flashcards
+      fcLesson: "all",
+      fcDeck: [...STUDY_CARDS],
+      fcIndex: 0,
+      fcFlipped: false,
+
+      // Quiz
+      quizMode: "practice", // practice | exam
+      quizQuestions: [...QUESTIONS_MASTER],
+      quizIndex: 0,
+      userAnswers: {}, // { questionId: optionIndex }
+      flaggedIds: new Set(),
+      quizSubmitted: false,
+      resultFilter: "all" // all | wrong | correct
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function lessonTheme(lesson) {
+      if (lesson === 9) return { badge: "bg-indigo-50 text-indigo-700 border-indigo-200", dot: "bg-indigo-600", title: "Lesson 9: Art History" };
+      if (lesson === 10) return { badge: "bg-violet-50 text-violet-700 border-violet-200", dot: "bg-violet-600", title: "Lesson 10: Art Movements" };
+      return { badge: "bg-rose-50 text-rose-700 border-rose-200", dot: "bg-rose-600", title: "Lesson 11: Elements & Genres of Music" };
+    }
+
+    // =========================================================================
+    // 4. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["review", "flashcards", "quiz"].forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove("hidden");
+          btn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.remove("text-slate-600");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.add("text-slate-600");
+        }
+      });
+      if (tab === "review") renderReview();
+      if (tab === "flashcards") renderFlashcard();
+      if (tab === "quiz") renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. RENDER STUDY REVIEWER
+    // =========================================================================
+    function updateMasteryUI() {
+      const total = STUDY_CARDS.length;
+      const done = masteredIds.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("mastery-text").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("mastery-bar").style.width = `${pct}%`;
+    }
+
+    function renderReview() {
+      updateMasteryUI();
+      const container = document.getElementById("review-container");
+      const q = state.reviewSearch.trim().toLowerCase();
+
+      const filtered = STUDY_CARDS.filter((c) => {
+        const matchLesson = state.reviewLesson === "all" || String(c.lesson) === String(state.reviewLesson);
+        const matchQuery = !q ||
+          c.term.toLowerCase().includes(q) ||
+          c.meaning.toLowerCase().includes(q) ||
+          c.keywords.toLowerCase().includes(q) ||
+          c.example.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q);
+        return matchLesson && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-600">No study cards matched "${state.reviewSearch}".</p>
+            <p class="text-xs text-slate-400 mt-1">Try a different keyword or switch back to All Lessons.</p>
+          </div>`;
+        return;
+      }
+
+      const lessonsToRender = state.reviewLesson === "all" ? [9, 10, 11] : [Number(state.reviewLesson)];
+      let html = "";
+
+      lessonsToRender.forEach((lNum) => {
+        const group = filtered.filter((c) => c.lesson === lNum);
+        if (!group.length) return;
+        const theme = lessonTheme(lNum);
+        const doneInGroup = group.filter((c) => masteredIds.has(c.id)).length;
+
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full ${theme.dot}"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${theme.title}</h3>
+                <span class="text-xs font-semibold text-slate-400">(${group.length} cards)</span>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${doneInGroup}/${group.length} memorized</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${group.map((card) => {
+                const isDone = masteredIds.has(card.id);
+                return `
+                  <article class="bg-white rounded-2xl border ${isDone ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200"} p-4 sm:p-5 shadow-sm hover:shadow transition flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${theme.badge}">${card.category}</span>
+                        <button type="button" data-toggle-mastery="${card.id}" class="mastery-btn text-xs font-semibold px-2.5 py-1 rounded-lg border transition flex items-center gap-1 ${isDone ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-500 border-slate-200 hover:border-emerald-400 hover:text-emerald-700"}">
+                          <i data-lucide="${isDone ? "check-circle-2" : "circle"}" class="w-3.5 h-3.5"></i>
+                          <span>${isDone ? "Memorized" : "Check"}</span>
+                        </button>
+                      </div>
+
+                      <h4 class="text-base font-extrabold text-slate-900">${card.term}</h4>
+
+                      <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed ${state.blurMeanings ? "blur-meaning cursor-pointer" : ""}" title="${state.blurMeanings ? "Hover or tap to reveal" : ""}">
+                        ${card.meaning}
+                      </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs ${state.blurMeanings ? "blur-meaning cursor-pointer" : ""}">
+                      <div class="flex items-start gap-1.5">
+                        <span class="font-bold text-slate-500 shrink-0">Memory Hook:</span>
+                        <span class="font-semibold text-indigo-700">${card.keywords}</span>
+                      </div>
+                      <div class="flex items-start gap-1.5">
+                        <span class="font-bold text-slate-500 shrink-0">Key Example:</span>
+                        <span class="text-slate-600">${card.example}</span>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+
+      // Attach listeners for mastery checkboxes & tap-to-reveal on mobile blur
+      container.querySelectorAll(".mastery-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-mastery");
+          if (masteredIds.has(id)) masteredIds.delete(id);
+          else masteredIds.add(id);
+          saveMastery();
+          renderReview();
+        });
+      });
+
+      if (state.blurMeanings) {
+        container.querySelectorAll(".blur-meaning").forEach((el) => {
+          el.addEventListener("click", () => el.classList.toggle("revealed"));
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. FLASHCARDS LOGIC
+    // =========================================================================
+    function buildFlashcardDeck(shuffle = false) {
+      let deck = STUDY_CARDS.filter((c) => state.fcLesson === "all" || String(c.lesson) === String(state.fcLesson));
+      if (shuffle) {
+        deck = [...deck];
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      state.fcDeck = deck;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!state.fcDeck.length) return;
+      const card = state.fcDeck[state.fcIndex];
+      const theme = lessonTheme(card.lesson);
+      const isDone = masteredIds.has(card.id);
+
+      document.getElementById("fc-counter").textContent = `Card ${state.fcIndex + 1} of ${state.fcDeck.length}`;
+      const badge = document.getElementById("fc-lesson-badge");
+      badge.textContent = `Lesson ${card.lesson}`;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold border ${theme.badge}`;
+
+      document.getElementById("fc-front-cat").textContent = card.category;
+      document.getElementById("fc-front-term").textContent = card.term;
+      document.getElementById("fc-back-meaning").textContent = card.meaning;
+      document.getElementById("fc-back-keywords").textContent = card.keywords;
+      document.getElementById("fc-back-example").textContent = card.example;
+
+      const cardEl = document.getElementById("fc-card");
+      cardEl.classList.toggle("flipped", state.fcFlipped);
+
+      const knownBtn = document.getElementById("fc-mark-known");
+      const knownLabel = document.getElementById("fc-known-label");
+      if (isDone) {
+        knownBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-600 border border-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 flex items-center gap-1.5";
+        knownLabel.textContent = "Memorized";
+      } else {
+        knownBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 flex items-center gap-1.5";
+        knownLabel.textContent = "Mark Memorized";
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. 50-ITEM QUIZ LOGIC
+    // =========================================================================
+    function renderQuiz() {
+      const activePanel = document.getElementById("quiz-active-panel");
+      const resultsPanel = document.getElementById("quiz-results-panel");
+
+      if (state.quizSubmitted) {
+        activePanel.classList.add("hidden");
+        resultsPanel.classList.remove("hidden");
+        renderQuizResults();
+        return;
+      }
+
+      activePanel.classList.remove("hidden");
+      resultsPanel.classList.add("hidden");
+
+      const total = state.quizQuestions.length;
+      const q = state.quizQuestions[state.quizIndex];
+      const userAns = state.userAnswers[q.id];
+      const hasAnswered = userAns !== undefined;
+      const showImmediate = state.quizMode === "practice" && hasAnswered;
+      const theme = lessonTheme(q.lesson);
+
+      document.getElementById("q-number-badge").textContent = `Question ${state.quizIndex + 1} / ${total}`;
+      const lBadge = document.getElementById("q-lesson-badge");
+      lBadge.textContent = `Lesson ${q.lesson}`;
+      lBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${theme.badge}`;
+
+      const tBadge = document.getElementById("q-type-badge");
+      tBadge.textContent = q.type;
+      tBadge.className = q.type === "Situational"
+        ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200"
+        : "text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200";
+
+      // Flag button state
+      const isFlagged = state.flaggedIds.has(q.id);
+      const flagBtn = document.getElementById("btn-flag-q");
+      flagBtn.className = isFlagged
+        ? "text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-50 text-amber-700 flex items-center gap-1 transition"
+        : "text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:text-amber-600 hover:border-amber-300 flex items-center gap-1 transition";
+      document.getElementById("flag-label").textContent = isFlagged ? "Flagged" : "Flag";
+
+      document.getElementById("q-text").textContent = q.q;
+
+      // Render Options
+      const letters = ["A", "B", "C", "D"];
+      const optContainer = document.getElementById("q-options");
+      optContainer.innerHTML = q.options.map((opt, idx) => {
+        let cls = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+        let badgeCls = "bg-slate-100 text-slate-600";
+
+        if (showImmediate) {
+          if (idx === q.answer) {
+            cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+            badgeCls = "bg-emerald-600 text-white";
+          } else if (idx === userAns && idx !== q.answer) {
+            cls = "border-rose-500 bg-rose-50 text-rose-950";
+            badgeCls = "bg-rose-600 text-white";
+          } else {
+            cls = "border-slate-200 bg-slate-50/60 text-slate-400";
+          }
+        } else if (idx === userAns) {
+          cls = "border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold ring-1 ring-indigo-600";
+          badgeCls = "bg-indigo-600 text-white";
+        }
+
+        return `
+          <button type="button" data-opt-idx="${idx}" class="q-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 ${cls}">
+            <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      optContainer.querySelectorAll(".q-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.quizMode === "practice" && state.userAnswers[q.id] !== undefined) return;
+          state.userAnswers[q.id] = Number(btn.getAttribute("data-opt-idx"));
+          renderQuiz();
+        });
+      });
+
+      // Instant Feedback
+      const fb = document.getElementById("q-feedback");
+      if (showImmediate) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.className = isCorrect
+          ? "mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm leading-relaxed"
+          : "mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs sm:text-sm leading-relaxed";
+        fb.innerHTML = `<span class="font-extrabold">${isCorrect ? "Correct!" : "Incorrect."}</span> ${q.exp}`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      // Prev / Next buttons
+      document.getElementById("btn-q-prev").disabled = state.quizIndex === 0;
+      document.getElementById("btn-q-next").disabled = state.quizIndex === total - 1;
+
+      // Answered progress
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById("q-answered-count").textContent = `${answeredCount} / ${total} Answered`;
+      document.getElementById("q-progress-bar").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      // Render 1-50 Navigator Grid
+      const grid = document.getElementById("q-nav-grid");
+      grid.innerHTML = state.quizQuestions.map((item, idx) => {
+        const ans = state.userAnswers[item.id];
+        const flagged = state.flaggedIds.has(item.id);
+        let btnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+
+        if (idx === state.quizIndex) {
+          btnStyle = "bg-indigo-600 text-white shadow-sm";
+        } else if (ans !== undefined) {
+          if (state.quizMode === "practice") {
+            btnStyle = ans === item.answer ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+          } else {
+            btnStyle = "bg-slate-300 text-slate-900";
+          }
+        }
+
+        const flagRing = flagged ? "ring-2 ring-amber-400" : "";
+        return `<button type="button" data-jump-idx="${idx}" class="nav-q-btn h-8 rounded-lg text-xs font-bold transition ${btnStyle} ${flagRing}">${idx + 1}</button>`;
+      }).join("");
+
+      grid.querySelectorAll(".nav-q-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.quizIndex = Number(b.getAttribute("data-jump-idx"));
+          renderQuiz();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderQuizResults() {
+      const qs = state.quizQuestions;
+      const total = qs.length;
+      let correct = 0;
+
+      const stats = {
+        9: { right: 0, total: 0 },
+        10: { right: 0, total: 0 },
+        11: { right: 0, total: 0 },
+        Identification: { right: 0, total: 0 },
+        Situational: { right: 0, total: 0 }
+      };
+
+      qs.forEach((q) => {
+        stats[q.lesson].total++;
+        stats[q.type].total++;
+        if (state.userAnswers[q.id] === q.answer) {
+          correct++;
+          stats[q.lesson].right++;
+          stats[q.type].right++;
+        }
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById("res-score").textContent = `${correct} / ${total} (${pct}%)`;
+
+      const badge = document.getElementById("res-badge");
+      const msg = document.getElementById("res-message");
+      if (pct >= 85) {
+        badge.textContent = "Exam Ready!";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-2";
+        msg.textContent = "Awesome mastery of Lessons 9, 10, and 11! You're well prepared for the exam.";
+      } else if (pct >= 65) {
+        badge.textContent = "Good Progress";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700 mb-2";
+        msg.textContent = "Solid foundation. Filter 'Wrong Only' below to review missed concepts and retake.";
+      } else {
+        badge.textContent = "Keep Reviewing";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-rose-700 mb-2";
+        msg.textContent = "Go back to the short notes or Flashcards for the lessons with lower scores, then try again.";
+      }
+
+      const breakdownItems = [
+        { label: "Lesson 9", val: `${stats[9].right}/${stats[9].total}`, color: "text-indigo-700 bg-indigo-50" },
+        { label: "Lesson 10", val: `${stats[10].right}/${stats[10].total}`, color: "text-violet-700 bg-violet-50" },
+        { label: "Lesson 11", val: `${stats[11].right}/${stats[11].total}`, color: "text-rose-700 bg-rose-50" },
+        { label: "Identification", val: `${stats.Identification.right}/${stats.Identification.total}`, color: "text-sky-700 bg-sky-50" },
+        { label: "Situational", val: `${stats.Situational.right}/${stats.Situational.total}`, color: "text-amber-700 bg-amber-50" }
+      ];
+
+      document.getElementById("res-breakdown").innerHTML = breakdownItems.map((b) => `
+        <div class="rounded-xl p-3 ${b.color} text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider opacity-80">${b.label}</div>
+          <div class="text-lg font-extrabold mt-0.5">${b.val}</div>
+        </div>
+      `).join("");
+
+      const letters = ["A", "B", "C", "D"];
+      const listEl = document.getElementById("res-answer-list");
+      const filteredQs = qs.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+        const isRight = state.userAnswers[q.id] === q.answer;
+        if (state.resultFilter === "wrong") return !isRight;
+        if (state.resultFilter === "correct") return isRight;
+        return true;
+      });
+
+      if (!filteredQs.length) {
+        listEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No questions in this filter.</p>`;
+      } else {
+        listEl.innerHTML = filteredQs.map(({ q, idx }) => {
+          const userAns = state.userAnswers[q.id];
+          const isRight = userAns === q.answer;
+          return `
+            <div class="p-4 rounded-xl border ${isRight ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-extrabold text-slate-700">#${idx + 1} &bull; Lesson ${q.lesson} (${q.type})</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isRight ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                  ${isRight ? "Correct" : userAns === undefined ? "Unanswered" : "Wrong"}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2">${q.q}</p>
+              <div class="text-xs space-y-1">
+                ${!isRight && userAns !== undefined ? `<div class="text-rose-700"><span class="font-bold">Your Answer:</span> ${letters[userAns]}. ${q.options[userAns]}</div>` : ""}
+                <div class="text-emerald-800"><span class="font-bold">Correct Answer:</span> ${letters[q.answer]}. ${q.options[q.answer]}</div>
+                <div class="text-slate-600 pt-1">${q.exp}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      lucide.createIcons();
+    }
+
+    function resetQuiz(shuffle = false) {
+      let arr = [...QUESTIONS_MASTER];
+      if (shuffle) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      state.quizQuestions = arr;
+      state.quizIndex = 0;
+      state.userAnswers = {};
+      state.flaggedIds = new Set();
+      state.quizSubmitted = false;
+      state.resultFilter = "all";
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("tab-review").addEventListener("click", () => switchTab("review"));
+    document.getElementById("tab-flashcards").addEventListener("click", () => switchTab("flashcards"));
+    document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+    document.getElementById("btn-go-quiz").addEventListener("click", () => switchTab("quiz"));
+
+    // Review filters
+    document.querySelectorAll(".lesson-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.reviewLesson = btn.getAttribute("data-lesson");
+        document.querySelectorAll(".lesson-filter-btn").forEach((b) => {
+          b.classList.remove("ring-2", "ring-offset-1", "ring-slate-900");
+        });
+        btn.classList.add("ring-2", "ring-offset-1", "ring-slate-900");
+        renderReview();
+      });
+    });
+
+    document.getElementById("review-search").addEventListener("input", (e) => {
+      state.reviewSearch = e.target.value;
+      renderReview();
+    });
+
+    document.getElementById("toggle-hide-meanings").addEventListener("click", (e) => {
+      state.blurMeanings = !state.blurMeanings;
+      const btn = e.currentTarget;
+      btn.classList.toggle("bg-indigo-600", state.blurMeanings);
+      btn.classList.toggle("text-white", state.blurMeanings);
+      btn.classList.toggle("border-indigo-600", state.blurMeanings);
+      renderReview();
+      showToast(state.blurMeanings ? "Self-Test Blur ON — hover or tap cards to reveal" : "Self-Test Blur OFF");
+    });
+
+    document.getElementById("btn-reset-mastery").addEventListener("click", () => {
+      masteredIds.clear();
+      saveMastery();
+      renderReview();
+      showToast("Memorized progress cleared");
+    });
+
+    // Flashcards
+    document.getElementById("fc-lesson-select").addEventListener("change", (e) => {
+      state.fcLesson = e.target.value;
+      buildFlashcardDeck(false);
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      buildFlashcardDeck(true);
+      showToast("Flashcards shuffled");
+    });
+    document.getElementById("fc-card").addEventListener("click", () => {
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fc-mark-known").addEventListener("click", () => {
+      const card = state.fcDeck[state.fcIndex];
+      if (!card) return;
+      if (masteredIds.has(card.id)) masteredIds.delete(card.id);
+      else masteredIds.add(card.id);
+      saveMastery();
+      updateMasteryUI();
+      renderFlashcard();
+    });
+
+    // Keyboard shortcuts for flashcards
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "flashcards") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      } else if (e.code === "ArrowRight") {
+        state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      } else if (e.code === "ArrowLeft") {
+        state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      }
+    });
+
+    // Quiz controls
+    document.getElementById("mode-practice").addEventListener("click", () => {
+      state.quizMode = "practice";
+      document.getElementById("mode-practice").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition";
+      document.getElementById("mode-exam").className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      renderQuiz();
+      showToast("Instant Feedback Mode active");
+    });
+
+    document.getElementById("mode-exam").addEventListener("click", () => {
+      state.quizMode = "exam";
+      document.getElementById("mode-exam").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition";
+      document.getElementById("mode-practice").className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      renderQuiz();
+      showToast("Exam Mode active — answers scored on Submit");
+    });
+
+    document.getElementById("btn-shuffle-quiz").addEventListener("click", () => {
+      resetQuiz(true);
+      showToast("50 questions shuffled!");
+    });
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      resetQuiz(false);
+      showToast("Exam restarted");
+    });
+    document.getElementById("btn-q-prev").addEventListener("click", () => {
+      if (state.quizIndex > 0) {
+        state.quizIndex--;
+        renderQuiz();
+      }
+    });
+    document.getElementById("btn-q-next").addEventListener("click", () => {
+      if (state.quizIndex < state.quizQuestions.length - 1) {
+        state.quizIndex++;
+        renderQuiz();
+      }
+    });
+    document.getElementById("btn-flag-q").addEventListener("click", () => {
+      const q = state.quizQuestions[state.quizIndex];
+      if (state.flaggedIds.has(q.id)) state.flaggedIds.delete(q.id);
+      else state.flaggedIds.add(q.id);
+      renderQuiz();
+    });
+    document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      state.quizSubmitted = true;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-retake-exam").addEventListener("click", () => {
+      resetQuiz(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-back-to-review").addEventListener("click", () => switchTab("review"));
+
+    document.querySelectorAll(".res-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.resultFilter = btn.getAttribute("data-rfilter");
+        document.querySelectorAll(".res-filter-btn").forEach((b) => b.classList.remove("ring-2", "ring-slate-900"));
+        btn.classList.add("ring-2", "ring-slate-900");
+        renderQuizResults();
+      });
+    });
+
+    // Initial render
+    renderReview();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
