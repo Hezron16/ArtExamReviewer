@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Appreciation Simple Reviewer — Lessons 1 to 11</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    .blur-meaning {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .blur-meaning:hover,
+    .blur-meaning.revealed {
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Art Appreciation Reviewer</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Lessons 1–11 &bull; Simple Cheat Sheet + 50-Item Exam</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl shrink-0" role="tablist">
+        <button id="tab-review" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+          <span>Review</span>
+        </button>
+        <button id="tab-flashcards" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Flashcards</span>
+          <span class="sm:hidden">Cards</span>
+        </button>
+        <button id="tab-quiz" type="button" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>50-Item Quiz</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: STUDY REVIEWER ==================== -->
+    <section id="view-review" class="space-y-5">
+      <!-- Hero Progress Strip -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300 bg-white/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ultra-Simple Cheat Sheet
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Lessons 1 to 11 Complete Reviewer</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              All 11 lessons boiled down to 40 short, easy-to-memorize cards. Pick one lesson at a time so it never feels overwhelming, then test yourself on the 50-item exam.
+            </p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 min-w-[220px] shrink-0 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-medium text-indigo-200 mb-1.5">
+              <span>Memorized Progress</span>
+              <span id="mastery-text" class="font-bold text-white">0 / 40</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="mastery-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="btn-go-quiz" type="button" class="mt-3 w-full py-2 px-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <span>Take 50-Item Practice Exam</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Study Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
+        <!-- Lesson 1-11 Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="review-lesson-filters">
+          <button data-lesson="all" type="button" class="lesson-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white ring-2 ring-offset-1 ring-slate-900 transition">All (1–11)</button>
+          <button data-lesson="1" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L1 Art</button>
+          <button data-lesson="2" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L2 Philosophy</button>
+          <button data-lesson="3" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L3 Functions</button>
+          <button data-lesson="4" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L4 Categories</button>
+          <button data-lesson="5" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L5 Subjects</button>
+          <button data-lesson="6" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L6 Criticism</button>
+          <button data-lesson="7" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L7 GAMABA</button>
+          <button data-lesson="8" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L8 Design</button>
+          <button data-lesson="9" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L9 History</button>
+          <button data-lesson="10" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L10 Movements</button>
+          <button data-lesson="11" type="button" class="lesson-filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">L11 Music</button>
+        </div>
+
+        <!-- Search & Tools -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-slate-100">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="review-search" type="text" placeholder="Search any term, philosopher, artist, SDG, or music genre..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          </div>
+          <button id="toggle-hide-meanings" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span>Self-Test Blur</span>
+          </button>
+          <button id="btn-reset-mastery" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 hover:text-rose-600 hover:border-rose-200 transition shrink-0" title="Clear memorized checkmarks">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <div id="review-container" class="space-y-7"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-6 max-w-2xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Quick-Recall Flashcards</h2>
+          <p class="text-xs text-slate-500">Tap the card or press Space to flip. Drill by lesson or all 11 lessons together.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="fc-lesson-select" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Lessons 1–11 (40)</option>
+            <option value="1">L1: Understanding the Arts</option>
+            <option value="2">L2: Philosophy &amp; Assumptions</option>
+            <option value="3">L3: Functions of Arts</option>
+            <option value="4">L4: Categories of Arts</option>
+            <option value="5">L5: Subjects of Arts</option>
+            <option value="6">L6: Art Criticism</option>
+            <option value="7">L7: Production &amp; GAMABA</option>
+            <option value="8">L8: Form &amp; Composition</option>
+            <option value="9">L9: History of Arts</option>
+            <option value="10">L10: Art Movements</option>
+            <option value="11">L11: Music Elements &amp; Genres</option>
+          </select>
+          <button id="fc-shuffle" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Counter -->
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <span id="fc-counter">Card 1 of 40</span>
+        <span id="fc-lesson-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Lesson 1</span>
+      </div>
+
+      <!-- Flip Card -->
+      <div class="perspective-1000">
+        <div id="fc-card" class="flip-card-inner relative w-full min-h-[300px] sm:min-h-[330px] cursor-pointer">
+          <!-- Front -->
+          <div class="flip-face absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span id="fc-front-cat" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Category</span>
+            <h3 id="fc-front-term" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">Term</h3>
+            <p class="text-xs text-slate-400 mt-6 flex items-center gap-1.5">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Click card to reveal short notes
+            </p>
+          </div>
+          <!-- Back -->
+          <div class="flip-face flip-back absolute inset-0 bg-slate-900 text-white rounded-3xl shadow-md p-6 sm:p-8 flex flex-col justify-center">
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">Simple Meaning</div>
+            <p id="fc-back-meaning" class="text-sm sm:text-base font-medium leading-relaxed text-white"></p>
+            <div class="mt-4 pt-4 border-t border-white/15 space-y-2 text-xs">
+              <div><span class="text-slate-400 font-semibold">Memory Hook:</span> <span id="fc-back-keywords" class="text-emerald-300 font-medium"></span></div>
+              <div><span class="text-slate-400 font-semibold">Key Facts:</span> <span id="fc-back-example" class="text-slate-200"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button id="fc-prev" type="button" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+        </button>
+        <button id="fc-mark-known" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> <span id="fc-known-label">Mark Memorized</span>
+        </button>
+        <button id="fc-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700 flex items-center gap-1.5">
+          Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 50-ITEM PRACTICE EXAM ==================== -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <!-- Quiz Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">50-Item Practice Exam (Lessons 1–11)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Identification + Situational</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Balanced coverage across all 11 lessons from your ART APP 1 module.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switch -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+            <button id="mode-practice" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">
+              Instant Feedback
+            </button>
+            <button id="mode-exam" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Exam Mode
+            </button>
+          </div>
+
+          <button id="btn-shuffle-quiz" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle
+          </button>
+          <button id="btn-reset-quiz" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Layout -->
+      <div id="quiz-active-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <!-- Question Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span id="q-number-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-900 text-white">Question 1 / 50</span>
+                <span id="q-lesson-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Lesson 1</span>
+                <span id="q-type-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Identification</span>
+              </div>
+              <button id="btn-flag-q" type="button" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:text-amber-600 hover:border-amber-300 flex items-center gap-1 transition">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i> <span id="flag-label">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5"></h3>
+
+            <!-- Options -->
+            <div id="q-options" class="space-y-2.5"></div>
+
+            <!-- Instant Explanation Box -->
+            <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+
+            <!-- Navigation Footer -->
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="btn-q-prev" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1.5">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="btn-q-next" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-40 flex items-center gap-1.5">
+                  Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+                <button id="btn-submit-exam" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="check-check" class="w-4 h-4"></i> Finish &amp; Score
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar (1-50) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator (1–50)</h4>
+            <span id="q-answered-count" class="text-xs font-bold text-indigo-600">0 / 50 Answered</span>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div id="q-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="q-nav-grid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 gap-1.5"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></span> Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-300 inline-block"></span> Answered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-amber-400 inline-block"></span> Flagged</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Quiz Results Panel -->
+      <div id="quiz-results-panel" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span id="res-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-2">Exam Complete</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Your Score: <span id="res-score" class="text-indigo-600">0 / 50</span></h3>
+              <p id="res-message" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-retake-exam" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retake 50-Item Exam
+              </button>
+              <button id="btn-back-to-review" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="notebook-pen" class="w-4 h-4"></i> Review Notes
+              </button>
+            </div>
+          </div>
+
+          <!-- Score Breakdown Cards -->
+          <div id="res-breakdown" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5 mt-6 pt-6 border-t border-slate-100"></div>
+        </div>
+
+        <!-- Answer Key Review -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h4 class="text-base font-bold text-slate-900">Full Answer Key &amp; Explanations</h4>
+            <div class="flex items-center gap-2">
+              <button data-rfilter="all" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All (50)</button>
+              <button data-rfilter="wrong" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Wrong Only</button>
+              <button data-rfilter="correct" type="button" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Correct Only</button>
+            </div>
+          </div>
+          <div id="res-answer-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. LESSON METADATA & ULTRA-SIMPLE STUDY CARDS (LESSONS 1 TO 11 = 40 CARDS)
+    // =========================================================================
+    const LESSON_META = {
+      1:  { title: "Lesson 1: Understanding the Arts",          dot: "bg-blue-600",    badge: "bg-blue-50 text-blue-700 border-blue-200" },
+      2:  { title: "Lesson 2: Philosophy & Assumptions",        dot: "bg-indigo-600",  badge: "bg-indigo-50 text-indigo-700 border-indigo-200" },
+      3:  { title: "Lesson 3: Functions of Arts",               dot: "bg-emerald-600", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+      4:  { title: "Lesson 4: Categories of Arts",              dot: "bg-teal-600",    badge: "bg-teal-50 text-teal-700 border-teal-200" },
+      5:  { title: "Lesson 5: Subjects of Arts",                dot: "bg-cyan-600",    badge: "bg-cyan-50 text-cyan-700 border-cyan-200" },
+      6:  { title: "Lesson 6: Art Criticism",                   dot: "bg-amber-600",   badge: "bg-amber-50 text-amber-700 border-amber-200" },
+      7:  { title: "Lesson 7: Art Production & GAMABA",         dot: "bg-orange-600",  badge: "bg-orange-50 text-orange-700 border-orange-200" },
+      8:  { title: "Lesson 8: Form & Composition of Art",       dot: "bg-purple-600",  badge: "bg-purple-50 text-purple-700 border-purple-200" },
+      9:  { title: "Lesson 9: History of the Arts",             dot: "bg-fuchsia-600", badge: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200" },
+      10: { title: "Lesson 10: Art Movements",                  dot: "bg-violet-600",  badge: "bg-violet-50 text-violet-700 border-violet-200" },
+      11: { title: "Lesson 11: Elements & Genres of Music",     dot: "bg-rose-600",    badge: "bg-rose-50 text-rose-700 border-rose-200" }
+    };
+
+    const STUDY_CARDS = [
+      // ---------------- LESSON 1 (4) ----------------
+      {
+        id: "l1-1", lesson: 1, category: "Definition",
+        term: "What is Art?",
+        meaning: "Comes from Latin 'ars' (skill or craft). Art is both the process of making something skillfully and the product of imagination and creativity.",
+        keywords: "Latin 'ars' • Process + Product • Subjective beauty",
+        example: "First known use: 13th-century manuscripts; beauty differs per person"
+      },
+      {
+        id: "l1-2", lesson: 1, category: "Artists' Quotes",
+        term: "8 Famous Artists' Definitions",
+        meaning: "Magritte = mystery; Wright = nature into human use; Merton = find & lose ourselves; Picasso = washes dust off soul; Seneca = imitation of nature; Degas = what you make others see; Sibelius = signature of civilizations; Tolstoy = infecting others with lived feelings.",
+        keywords: "Picasso (soul) • Sibelius (civilizations) • Tolstoy (feelings)",
+        example: "Quick match: Degas = 'make others see', Seneca = 'imitation'"
+      },
+      {
+        id: "l1-3", lesson: 1, category: "Appreciation",
+        term: "Art Appreciation",
+        meaning: "Understanding the nature, worth, and meaning of an artwork—viewing it through history, culture, and materials ('art for art's sake').",
+        keywords: "Merriam-Webster (worth) • Gustlin (history & culture)",
+        example: "Ranges from enjoying pop music to analyzing Picasso or Mozart"
+      },
+      {
+        id: "l1-4", lesson: 1, category: "Ingredients",
+        term: "Creativity vs. Imagination",
+        meaning: "Creativity = making something new with real-world purpose (needs originality, value, flair — Gaut/Kant). Imagination = forming mental pictures & playful connections without pragmatic intent (Einstein: more important than knowledge).",
+        keywords: "Creativity = real product • Imagination = mental play",
+        example: "Torrance Test of Creative Thinking (Ellis Paul Torrance, 1960s)"
+      },
+
+      // ---------------- LESSON 2 (4) ----------------
+      {
+        id: "l2-1", lesson: 2, category: "Core Concept",
+        term: "Philosophy of Art & Aesthetics",
+        meaning: "Philosophy = 'love of wisdom.' Philosophy of Art studies the nature of art (form, expression, meaning) and links closely to Aesthetics (study of beauty/taste), unlike Art Criticism (judging specific artworks).",
+        keywords: "Love of wisdom • Aesthetics = beauty • Plan, not blind instinct",
+        example: "Artists work with a worldview and method, not mere accident"
+      },
+      {
+        id: "l2-2", lesson: 2, category: "4 Philosophers",
+        term: "4 Philosophical Perspectives on Art",
+        meaning: "1) Plato (Republic): Imitation, 3x removed from truth (negative). 2) Aristotle (Poetics): Representation/mimesis using scientific skill (tekhnê) & Nous. 3) Kant: Disinterested judgment & artistic genius. 4) Tolstoy: Communication of emotion & empathy (not just pleasure).",
+        keywords: "Plato (imitation) • Aristotle (representation) • Kant (genius) • Tolstoy (emotion)",
+        example: "Kant links art to science, morality & faith; Tolstoy wrote 'What is Art?' (1897)"
+      },
+      {
+        id: "l2-3", lesson: 2, category: "6 Assumptions",
+        term: "6 Assumptions of Art",
+        meaning: "1) Universal (for everyone, no borders). 2) Cultural (outlet for beliefs/traditions). 3) Not Nature (human interpretation of nature). 4) Involves Experience (life shapes how you see art). 5) Expression (makes inner meaning visible). 6) Creation (artist's special power to create new things).",
+        keywords: "Universal • Cultural • Not Nature • Experience • Expression • Creation",
+        example: "Parthenon belongs to all humanity (Universal); nature = embodiment, art = interpretation"
+      },
+      {
+        id: "l2-4", lesson: 2, category: "SDG #5",
+        term: "Gender Equality in Art (SDG #5)",
+        meaning: "SDG #5 aims to end discrimination against women and empower them. Historically, men dominated art markets and auctions.",
+        keywords: "SDG #5 • Gender gap in auctions",
+        example: "Georgia O'Keeffe ($45M record for female artist) vs. Da Vinci's Salvator Mundi ($450M); Mary Cassatt vs. Claude Monet"
+      },
+
+      // ---------------- LESSON 3 (3) ----------------
+      {
+        id: "l3-1", lesson: 3, category: "Non-Functional",
+        term: "4 Non-Motivated Functions of Art",
+        meaning: "Integral to being human—no specific external utility: 1) Instinct for harmony/balance/rhythm (Aristotle); 2) Experience of the mysterious (Einstein); 3) Expression of imagination (Kant); 4) Ritualistic & symbolic meaning.",
+        keywords: "Beyond utility • Harmony • Mystery • Imagination • Ritual",
+        example: "Prehistoric rock art or cultural rituals with deep generational meaning"
+      },
+      {
+        id: "l3-2", lesson: 3, category: "Functional",
+        term: "9 Motivated Functions of Art",
+        meaning: "Intentional, purposeful art: 1) Communication (maps, illustrations), 2) Entertainment (movies, games), 3) Avant-Garde (political change), 4) Free zone (open inquiry), 5) Social inquiry/subversion (graffiti), 6) Social causes (Trashion), 7) Healing (Art therapy), 8) Propaganda/commercialism, 9) Fitness indicator (attracting mates like a peacock's tail).",
+        keywords: "Intentional • Trashion (pollution) • Art Therapy • Peacock's tail",
+        example: "Marina DeBris ('Trashion'); Diagnostic Drawing Series (art therapy)"
+      },
+      {
+        id: "l3-3", lesson: 3, category: "SDG #4",
+        term: "Quality Education & Arts (SDG #4)",
+        meaning: "SDG #4 promotes inclusive, lifelong quality education. Target 4.7 equips learners with skills for sustainable lifestyles, human rights, gender equality, peace, global citizenship, and cultural diversity.",
+        keywords: "SDG #4 • Target 4.7 • Emotional & cognitive growth",
+        example: "Art builds personal/cultural identity and creative thinking"
+      },
+
+      // ---------------- LESSON 4 (4) ----------------
+      {
+        id: "l4-1", lesson: 4, category: "2 Basic Types",
+        term: "Visual vs. Non-Visual Art",
+        meaning: "Visual Art appeals to sight (Fine Art & Applied Art). Non-Visual Art appeals to mind, emotion, and feeling (Performing Art & Literary Art).",
+        keywords: "Visual = Sight • Non-Visual = Mind & Feeling",
+        example: "4 main branches: Fine, Applied, Performing, Literary"
+      },
+      {
+        id: "l4-2", lesson: 4, category: "Branch 1",
+        term: "Fine Art ('High Art')",
+        meaning: "Created foremost for beauty and aesthetics (not business/utility): Drawing (marks on paper), Painting (2D visual language), and Sculpture (3D objects carved, molded, or cast).",
+        keywords: "For beauty • Drawing • Painting (2D) • Sculpture (3D)",
+        example: "Degas' Standing Dancer (Drawing), The Thinker (Sculpture), UP Oblation"
+      },
+      {
+        id: "l4-3", lesson: 4, category: "Branch 2",
+        term: "Applied / Industrial Arts",
+        meaning: "Designs and decorates useful, functional objects (made by designers/artisans): Graphics, Textile (weaving/sewing), Ceramics (clay/pottery), Photography (light on film/sensor), Architecture, Interior Design, and Furniture Design.",
+        keywords: "Functional + pleasing • 7 categories",
+        example: "Burj Khalifa (Architecture), jade vase (Ceramics), basket weaving"
+      },
+      {
+        id: "l4-4", lesson: 4, category: "Branches 3 & 4",
+        term: "Performing & Literary Arts",
+        meaning: "Performing: Dance (body movement), Music (sounds), Theatre (producing plays), Cinema (films), Drama (acted story). Literary (language medium): Prose (everyday sentences), Reading (W.H. Auden), Poetry (rhythm/rhyme/line breaks), Writing, Folklore (traditional/untrained), Literary Journalism (true stories using literary style).",
+        keywords: "Theatre=plays • Cinema=films • Prose vs Poetry • Folklore",
+        example: "Harry Potter (Literary), Romeo & Juliet stage play (Performing)"
+      },
+
+      // ---------------- LESSON 5 (3) ----------------
+      {
+        id: "l5-1", lesson: 5, category: "3 Classifications",
+        term: "Representational, Abstract & Non-Representational",
+        meaning: "Representational (Figurative/Objective) = depicts real objects/people. Non-Representational (Non-Figurative) = no real-world objects, only shapes/colors/emotions. Abstract = distorted or simplified, yet still connected to something real.",
+        keywords: "Real vs Shapes-only vs Distorted-real",
+        example: "Picasso's Girl Before a Mirror (Abstract); Delaunay's Le Premier Disque (Non-Rep)"
+      },
+      {
+        id: "l5-2", lesson: 5, category: "7 Kinds",
+        term: "7 Kinds of Subjects",
+        meaning: "1) Still Life (inanimate objects like food/vases in artificial setting), 2) Landscape/Seascape/Cityscape, 3) Nature (specific natural elements), 4) Portraiture (person's face/expression), 5) Mythology (religious/cultural myths), 6) Dream (visions during sleep), 7) Fantasy (improbable, unreal).",
+        keywords: "Still Life = inanimate • Dream = sleep • Fantasy = unreal",
+        example: "Head of Gorgon Medusa (Mythology); vast green hills (Landscape)"
+      },
+      {
+        id: "l5-3", lesson: 5, category: "6 Sources",
+        term: "6 Sources of Subjects",
+        meaning: "Where artists get ideas: 1) Nature, 2) History, 3) Greek & Roman Mythology, 4) Judeo-Christian Tradition, 5) Sacred Oriental Texts, 6) Other Works of Art.",
+        keywords: "Nature • History • Myths • Bible • Oriental Texts • Other Art",
+        example: "Napoleon Crossing the Alps (History); Last Supper (Judeo-Christian)"
+      },
+
+      // ---------------- LESSON 6 (2) ----------------
+      {
+        id: "l6-1", lesson: 6, category: "Core Concept",
+        term: "What is Art Criticism?",
+        meaning: "A reasoned discussion and evaluation of visual art using internal clues found inside the artwork itself—not casual or impulsive likes/dislikes.",
+        keywords: "Reasoned activity • Internal clues • Rational appreciation",
+        example: "Goal: build a rational basis for appreciating and judging art"
+      },
+      {
+        id: "l6-2", lesson: 6, category: "4 Procedures",
+        term: "4 Steps in Art Criticism",
+        meaning: "1) Description = list everything seen (literal qualities + elements). 2) Analysis = how elements & principles are organized (Design Chart / unity). 3) Interpretation = personal meaning, mood, or idea. 4) Judgment = decide if it's successful and defend with good reasons.",
+        keywords: "D-A-I-J: See → Design → Meaning → Judge",
+        example: "Sample critique: Henri Rousseau's The Sleeping Gypsy (no footprints = dreamlike mood)"
+      },
+
+      // ---------------- LESSON 7 (4) ----------------
+      {
+        id: "l7-1", lesson: 7, category: "5 Key Roles",
+        term: "People in the Art World",
+        meaning: "Artists (aesthetics, museums/galleries) vs. Artisans (functional crafts like jewelry/pottery, fairs/shops). Curators (Latin 'cura' = care; manage collections/exhibits). Art Dealers (buy/sell; need 'good eye' + entrepreneurial spirit). Art Collectors (build collections; top markets: US 42%, China 21%, UK 20%). Art Consultants (advise buyers; run open studio tours).",
+        keywords: "Cura=Care • US 42%/China 21%/UK 20% • Open studio tours",
+        example: "Louis M. Salerno (art dealer): 'good eye' + entrepreneurial spirit"
+      },
+      {
+        id: "l7-2", lesson: 7, category: "Production",
+        term: "Studio, Medium & Technique",
+        meaning: "Studio = from Italian 'studiolo' (room for contemplation/work). Medium = either the material used (marble, oil, mixed media; plural: media) OR the art type (painting, sculpture). Technique = how an artist handles a medium (e.g., chiaroscuro = strong light/dark contrast).",
+        keywords: "Studiolo • Medium (material or type) • Chiaroscuro",
+        example: "Michelangelo's David (marble); Duchamp's Fountain (porcelain)"
+      },
+      {
+        id: "l7-3", lesson: 7, category: "GAMABA Law",
+        term: "GAMABA (National Living Treasures)",
+        meaning: "Gawad sa Manlilikha ng Bayan—created via R.A. 7355 (April 1992), administered by NCCA (with Ad Hoc Panel of Experts). Honors Filipino folk/traditional artists whose craft is documented 50+ years and passed on to their community.",
+        keywords: "R.A. 7355 • NCCA • 50+ years documented • 1st awarded 1993",
+        example: "Roots in 1988 National Folk Artists Award (Rotary Club of Makati-Ayala)"
+      },
+      {
+        id: "l7-4", lesson: 7, category: "GAMABA Rewards",
+        term: "GAMABA Benefits & Awardees",
+        meaning: "Individual: Php 200,000 cash (tax-free), Php 50,000/month lifetime stipend, up to Php 750,000/yr medical, BSP gold-plated medallion, state funeral, place of honor. Group: Php 200,000 one-time + plaque.",
+        keywords: "200k cash • 50k/mo • 750k medical • State funeral",
+        example: "Notable awardees: Darhata Sawabi, Alonzo Saclag, Lang Dulay, Ginaw Bilog, Salinta Monon"
+      },
+
+      // ---------------- LESSON 8 (3) ----------------
+      {
+        id: "l8-1", lesson: 8, category: "Core Distinction",
+        term: "Form vs. Composition (Gestalt)",
+        meaning: "Gestalt = viewing art as one unified whole. Elements of Design = physical parts of the artwork (Form). Principles of Design = how those parts are arranged (Composition).",
+        keywords: "Elements = Form • Principles = Composition",
+        example: "Walking up the dimensional ladder: Point (0D) → Line (1D) → Shape (2D) → Volume (3D)"
+      },
+      {
+        id: "l8-2", lesson: 8, category: "6 Elements",
+        term: "6 Elements of Design",
+        meaning: "1) Line (gesture, contour, crosshatching, implied, psychic). 2) Shape (2D geometric/organic; figure/ground reversal). 3) Mass/Volume (3D open/closed; chiaroscuro = clear-dark). 4) Perspective (linear = vanishing point + horizon + orthogonal lines; intuitive). 5) Texture (actual/impasto vs. implied). 6) Color (hue, saturation, brightness; warm advances, cool recedes; monochromatic, complementary, analogous).",
+        keywords: "Line • Shape • Volume • Perspective • Texture • Color",
+        example: "Da Vinci's Last Supper (vanishing point behind Jesus); Rembrandt (impasto)"
+      },
+      {
+        id: "l8-3", lesson: 8, category: "5 Principles",
+        term: "5 Principles of Design",
+        meaning: "1) Unity/Variety (similarity vs. difference; Mona Lisa). 2) Scale/Proportion (relative size; Michelangelo's Pietà, forced perspective). 3) Balance (visual weight: symmetrical vs. asymmetrical). 4) Emphasis/Movement (guides viewer's eye; infinity shape in Descent from the Cross). 5) Rhythm/Repetition (visual pattern; Warhol's 32 Campbell's Soup Cans).",
+        keywords: "Unity • Scale • Balance • Emphasis • Rhythm",
+        example: "Symmetrical: Dalí's Last Supper; Asymmetrical: Cézanne's Still Life with Apples"
+      },
+
+      // ---------------- LESSON 9 (5) ----------------
+      {
+        id: "l9-1", lesson: 9, category: "Art History Basics",
+        term: "Art History & 4 Guiding Questions",
+        meaning: "Unlike critics (clues inside art), historians gather dates, biography, and social context: 1) When, where, why was it made? 2) What style? 3) What inspired the artist? 4) What impact did it have?",
+        keywords: "Context • Style • Influences • Impact",
+        example: "Featured work: Portrait of Dora Maar by Pablo Picasso"
+      },
+      {
+        id: "l9-2", lesson: 9, category: "Ancient Periods",
+        term: "Prehistoric & Early Civilizations",
+        meaning: "Prehistoric (30,000–2,000 B.C.): Paleolithic, Mesolithic, Neolithic; functional/hunting, communication (cave art), rituals (Venus figurines), shelter (petroglyphs). Early Civilizations (2,500–500 B.C.): Sumerian, Akkadian, Babylonian, Assyrian, Persian; Cuneiform, Hammurabi Code, handmade crafts.",
+        keywords: "Font-de-Gaume & Sulawesi • Cuneiform beer tablet",
+        example: "Materials: charcoal/blood/stone (Prehistoric) → bronze/clay/fresco (Early Civ)"
+      },
+      {
+        id: "l9-3", lesson: 9, category: "Classical Periods",
+        term: "Egyptian, Greek & Roman Art",
+        meaning: "Egyptian (5,000–332 B.C.): funerary, side-profile, no perspective, size = importance, 6 colors, hieroglyphs (Anubis & feather of Ma'at). Greek (1,000–0 B.C.): aesthetic idealism, athletics, anatomy, Parian marble & chryselephantine (gold+ivory), Parthenon. Roman: 'miserable artists, great engineers,' narrative reliefs & realistic portraits (Augustus of Prima Porta), shifted to Christian art in Byzantine.",
+        keywords: "Egypt (size=rank) • Greece (idealism) • Rome (engineers/portraits)",
+        example: "Parthenon 'wet drapery' (Greek); Augustus of Prima Porta (Roman)"
+      },
+      {
+        id: "l9-4", lesson: 9, category: "Modern to Present",
+        term: "Modern Art & Contemporary Art",
+        meaning: "Modern Art (1870–1960): experimental, challenges traditions, asks 'What is Art?' (Conceptual Art: Kosuth's One and Three Chairs). Contemporary Art (1961–Present): mixed/unconventional media (coffee/sand), performance, installations, art appropriation, 'art for art's sake.'",
+        keywords: "Modern (1870–1960) • Contemporary (1961–Now)",
+        example: "Jordan Mang-osan (Igorot Cordillera artist) — Solar Pyrography with sunlight & magnifying glass"
+      },
+      {
+        id: "l9-5", lesson: 9, category: "SDG #11",
+        term: "Cultural Heritage & SDG #11",
+        meaning: "UN SDG #11 aims for inclusive, safe, resilient, sustainable cities. Target 11.4 specifically protects the world's cultural and natural heritage (UNESCO worked on this even before 2015).",
+        keywords: "SDG #11 • Target 11.4 • UNESCO",
+        example: "UNESCO World Heritage Sites in the Philippines"
+      },
+
+      // ---------------- LESSON 10 (4) ----------------
+      {
+        id: "l10-1", lesson: 10, category: "Early Movements",
+        term: "Art Movement, Naturalism & Humanism",
+        meaning: "Art Movement = shared style & philosophy in a period. Naturalism = lifelike, natural forms (Giotto revived it; Constable's The Cornfield; Christ Blessing). Humanism = 'Man is the measure of all things' (Protagoras); freed artists from clergy control to focus on the 'here and now' (Da Vinci's Vitruvian Man).",
+        keywords: "Naturalism = form • Humanism = subject matter",
+        example: "Naturalism vs. flat Byzantine mosaic ('Christ Pantocrator')"
+      },
+      {
+        id: "l10-2", lesson: 10, category: "Modern Revolutions",
+        term: "Impressionism, Cubism & Fauvism",
+        meaning: "Impressionism: 1860s France, outdoor changing light, everyday life, photo-like cropping (Monet's Impression, Sunrise; Degas' Four Dancers). Cubism: 1907 Paris, Picasso & Braque, 1st abstract style, new geometric way of seeing. Fauvism: 'Les Fauves' (wild beasts, named by Louis Vauxcelles), Matisse & Derain, radical unnatural colors straight from the tube.",
+        keywords: "Monet (light) • Picasso/Braque (Cubism) • Matisse (wild beasts)",
+        example: "Picasso's Nude, Green Leaves & Bust ($106.5M in 2010); Matisse's Woman with a Hat"
+      },
+      {
+        id: "l10-3", lesson: 10, category: "Emotion & Mind",
+        term: "Expressionism, Dadaism & Surrealism",
+        meaning: "Expressionism: inner subjective emotion, distorted forms, vivid/shocking colors (Munch's The Scream, Van Gogh). Dadaism: Zürich anti-WWI/anti-authoritarian protest mocking materialism (Hausmann's Spirit of Our Time). Surrealism: 1920s Paris, dreams, subconscious, 'psychic automatism,' Sigmund Freud (Dalí's Birth of Liquid Desires, Magritte).",
+        keywords: "Munch (emotion) • Dada (anti-WWI) • Surrealism (Freud/dreams)",
+        example: "Dada = negative protest; Surrealism = positive search for 'surreality'"
+      },
+      {
+        id: "l10-4", lesson: 10, category: "Popular Culture",
+        term: "Pop Art",
+        meaning: "1950s–60s art of popular culture rejecting Abstract Expressionism—bright ads, comics, celebrities, mass media. Term 'POP' coined by British critic Lawrence Alloway (1954). First artwork with 'POP': Eduardo Paolozzi's 'I was a Rich Man's Plaything.'",
+        keywords: "Alloway (1954) • Ads & comics • Andy Warhol",
+        example: "Andy Warhol's Campbell's Soup Cans & Marilyn Monroe; Rauschenberg"
+      },
+
+      // ---------------- LESSON 11 (4) ----------------
+      {
+        id: "l11-1", lesson: 11, category: "Music Basics & SDG #3",
+        term: "Music, Criticism & SDG #3",
+        meaning: "Greek 'Mousike' (arts of the muses) / Latin 'Musika.' Music = sound in time expressing ideas/emotions. Objective criticism happens during composition; listener judgment is subjective (Duke Ellington). SDG #3: music boosts endorphins/oxytocin, relieves stress and pain.",
+        keywords: "Mousike • Subjective listener • SDG #3 Well-being",
+        example: "Never compare different genres (e.g., heavy metal vs. classical) as inferior"
+      },
+      {
+        id: "l11-2", lesson: 11, category: "Elements of Music",
+        term: "Elements of Music (Quick List)",
+        meaning: "Melody = tune (Pitch = high/low). Harmony = 2+ notes/chords together. Interval = pitch distance between 2 notes. Scales = orderly low-to-high pitches. Rhythm = movement/duration. Tempo = speed (BPM). Dynamics = soft/loud volume. Texture = thin/thick simultaneous layers. Timbre = tone color (performing media). Form = structure (verse/chorus). Tonality = consonant/dissonant.",
+        keywords: "Tempo=Speed • Dynamics=Volume • Timbre=Tone Color • Texture=Density",
+        example: "Melody is the 'egg' binding all elements together"
+      },
+      {
+        id: "l11-3", lesson: 11, category: "Western Genres",
+        term: "Rock, Jazz, Classical, R&B, Country, Reggae, Hip Hop, Electronic",
+        meaning: "Rock = most popular, strong beat, Blues+Country (Elvis). Jazz = Southern US, improvisation & syncopation (Louis Armstrong). Western Classical = Europe, set melodies, no improvisation (Beethoven). R&B = work songs, dominant rhythm, birthed soul/funk ('Dallas Blues' 1912). Country = 1920s Southern US, strings + harmonica. Reggae = Jamaica/Ska, voice of oppressed. Hip Hop = 1970s Bronx/NYC rap. Electronic = synths/theremin, House/Disco.",
+        keywords: "Rock (strong beat) • Jazz (improv) • Country (harmonica) • Reggae (Ska)",
+        example: "Rock subgenres: Hard Rock, Heavy Metal; R&B precursor: Jump blues"
+      },
+      {
+        id: "l11-4", lesson: 11, category: "Global & Pop Genres",
+        term: "Latino, Traditional Oriental & Pop Music",
+        meaning: "Latino = Latin America/Caribbean (samba, rumba, salsa, tango; Brazilian bossa nova; Tejano blends US+Latin). Traditional Oriental = Indian Classical (oldest surviving genre, Vedic period, solitary artist) & Chinese/Japanese (Middle Ages, ensemble singing). Pop = Asian pop shaped by Western pop mid-20th c.; China once banned it as 'vulgar'; K-Pop Gangnam Style (1st 1B YouTube video).",
+        keywords: "Indian Classical = oldest • Bossa nova = Brazil • China banned pop",
+        example: "Broadest music division: Western and Oriental"
+      }
+    ];
+
+    // =========================================================================
+    // 2. 50-ITEM PRACTICE EXAM COVERING ALL LESSONS 1 TO 11
+    // =========================================================================
+    const QUESTIONS_MASTER = [
+      // ---------------- LESSON 1 (1–4) ----------------
+      {
+        id: 1, lesson: 1, type: "Identification",
+        q: "The word 'art' originates from which Latin word meaning art, skill, or craft?",
+        options: ["Cura", "Ars", "Mousike", "Tekhnê"],
+        answer: 1,
+        exp: "Art comes from the Latin word 'ars,' meaning art, skill, or craft."
+      },
+      {
+        id: 2, lesson: 1, type: "Identification",
+        q: "Which famous artist said, 'The purpose of art is washing the dust of daily life off our souls'?",
+        options: ["Edgar Degas", "Jean Sibelius", "Pablo Picasso", "Leo Tolstoy"],
+        answer: 2,
+        exp: "Pablo Picasso famously defined art's purpose as 'washing the dust of daily life off our souls.'"
+      },
+      {
+        id: 3, lesson: 1, type: "Situational",
+        q: "A student creates a bizarre doodle that is 100% original, but it has zero value or skill. According to Berys Gaut and Immanuel Kant, why is this NOT yet truly creative?",
+        options: [
+          "Because creativity must be painted in oil on canvas",
+          "Because nonsense can be original; true creativity requires originality, value, and flair",
+          "Because creativity only happens during sleep",
+          "Because originality is not needed in art"
+        ],
+        answer: 1,
+        exp: "Kant noted that nonsense can be original too; Gaut & Livingston emphasize originality, value, and flair as the vital ingredients of creativity."
+      },
+      {
+        id: 4, lesson: 1, type: "Situational",
+        q: "While daydreaming, Marco pictures a floating city in his mind with no plan to build it. Later, he designs an actual blueprint for a school project. Which best distinguishes these two mental acts?",
+        options: [
+          "The daydream is Imagination (mental play); the purposeful blueprint is Creativity (real-world product)",
+          "Both are examples of Art Criticism",
+          "The daydream is Creativity; the blueprint is Imagination",
+          "Neither involves artistic thinking"
+        ],
+        answer: 0,
+        exp: "Imagination plays freely to form mental pictures without pragmatic intent, while creativity works purposefully toward real-world products."
+      },
+
+      // ---------------- LESSON 2 (5–9) ----------------
+      {
+        id: 5, lesson: 2, type: "Identification",
+        q: "Which philosopher viewed art negatively in 'The Republic' as mere imitation—thrice removed from objective truth?",
+        options: ["Aristotle", "Plato", "Immanuel Kant", "Leo Tolstoy"],
+        answer: 1,
+        exp: "In Book 10 of The Republic, Plato called poets and painters mere imitators, thrice removed from the Ideal Form of truth and beauty."
+      },
+      {
+        id: 6, lesson: 2, type: "Situational",
+        q: "A filmmaker insists that a movie shouldn't exist only for pleasure—it must communicate genuine feelings so audiences feel empathy and unite morally. Whose philosophical view of art does this match?",
+        options: ["Plato", "Immanuel Kant", "Leo Tolstoy", "Aristotle"],
+        answer: 2,
+        exp: "In 'What is Art?' (1897), Leo Tolstoy denied that pleasure is art's sole purpose and argued art communicates emotion to build empathy and moral unity."
+      },
+      {
+        id: 7, lesson: 2, type: "Identification",
+        q: "Which philosopher defined fine art as the 'art of genius' and placed art under aesthetic/disinterested judgment?",
+        options: ["Immanuel Kant", "Plato", "Aristotle", "Protagoras"],
+        answer: 0,
+        exp: "Immanuel Kant's 'Critique of Judgment' discusses art as disinterested aesthetic judgment and focuses on the innate aptitude of the artistic genius."
+      },
+      {
+        id: 8, lesson: 2, type: "Situational",
+        q: "Two students stare at the exact same painting of a rainy street: one feels peaceful nostalgia while the other feels lonely because of a past memory. Which Assumption of Art does this prove?",
+        options: [
+          "Art is not nature",
+          "Art involves experience",
+          "Art is universal",
+          "Art is purely mechanical"
+        ],
+        answer: 1,
+        exp: "'Art involves experience' means everything you have been through colors how you see and interpret an artwork."
+      },
+      {
+        id: 9, lesson: 2, type: "Identification",
+        q: "Under Lesson 2's discussion of SDG #5 (Gender Equality), how did Georgia O'Keeffe's record female-artist auction sale ($45M) compare to Leonardo da Vinci's 'Salvator Mundi'?",
+        options: [
+          "They sold for the exact same amount",
+          "Da Vinci's painting sold for $450 million—ten times higher",
+          "O'Keeffe's painting sold for double Da Vinci's",
+          "Neither painting was ever sold at auction"
+        ],
+        answer: 1,
+        exp: "Georgia O'Keeffe's $45M record was dwarfed by Da Vinci's 'Salvator Mundi' ($450M in 2017), highlighting the gender gap in the art industry."
+      },
+
+      // ---------------- LESSON 3 (10–13) ----------------
+      {
+        id: 10, lesson: 3, type: "Identification",
+        q: "Which of the following is a NON-MOTIVATED (non-functional) function of art?",
+        options: [
+          "Art for propaganda or commercialism",
+          "Art as entertainment (movies and video games)",
+          "Basic human instinct for harmony, balance, and rhythm",
+          "Art for social causes"
+        ],
+        answer: 2,
+        exp: "The 4 non-motivated functions are: instinct for harmony/balance/rhythm, experience of the mysterious, expression of imagination, and ritualistic/symbolic functions."
+      },
+      {
+        id: 11, lesson: 3, type: "Situational",
+        q: "Artist Marina DeBris collects ocean plastic garbage and turns it into runway outfits ('Trashion') to protest marine pollution. Which motivated function of art is she practicing?",
+        options: [
+          "Art as a fitness indicator",
+          "Art for social causes",
+          "Art for psychological healing",
+          "Art as entertainment"
+        ],
+        answer: 1,
+        exp: "Trashion (using trash to make fashion by Marina DeBris) is the module's key example of Art for Social Causes."
+      },
+      {
+        id: 12, lesson: 3, type: "Situational",
+        q: "A clinical psychologist uses the 'Diagnostic Drawing Series' to help a traumatized patient process emotions—caring more about the healing process than how pretty the final drawing looks. Which function of art is this?",
+        options: [
+          "Art for psychological and healing purposes",
+          "Art for propaganda",
+          "The Avant-Garde",
+          "Art as entertainment"
+        ],
+        answer: 0,
+        exp: "Art therapy (including the Diagnostic Drawing Series) uses creative acts for psychological healing rather than producing a polished end product."
+      },
+      {
+        id: 13, lesson: 3, type: "Identification",
+        q: "In evolutionary psychology, comparing human artistic ability to a male peacock's extravagant tail illustrates which motivated function of art?",
+        options: [
+          "Art as a free zone",
+          "Art as a fitness indicator",
+          "Art for social inquiry",
+          "Communication"
+        ],
+        answer: 1,
+        exp: "'Art as a fitness indicator' argues that artistic skill evolved like a peacock's tail to attract mates."
+      },
+
+      // ---------------- LESSON 4 (14–17) ----------------
+      {
+        id: 14, lesson: 4, type: "Identification",
+        q: "Which two sub-branches belong under VISUAL ART?",
+        options: [
+          "Performing Art and Literary Art",
+          "Fine Art and Applied Art",
+          "Poetry and Prose",
+          "Cinema and Theatre"
+        ],
+        answer: 1,
+        exp: "Visual Art (appealing to sight) consists of Fine Art and Applied/Industrial Art; Non-Visual Art consists of Performing Art and Literary Art."
+      },
+      {
+        id: 15, lesson: 4, type: "Situational",
+        q: "Using Lesson 4's categories, how would you classify the Burj Khalifa hotel building in Dubai and a handwoven basket?",
+        options: [
+          "Fine Arts",
+          "Applied Arts",
+          "Performing Arts",
+          "Literary Arts"
+        ],
+        answer: 1,
+        exp: "Architecture (Burj Khalifa) and functional crafts like basket weaving/textiles belong to Applied Arts because they serve a practical function."
+      },
+      {
+        id: 16, lesson: 4, type: "Identification",
+        q: "What is the clear difference between Theatre, Cinema, and Drama in Lesson 4?",
+        options: [
+          "Theatre = producing plays; Cinema = making films/motion pictures; Drama = a story acted out before an audience",
+          "Theatre = silent books; Cinema = stage acting; Drama = oil painting",
+          "They all mean the exact same thing",
+          "Drama is only for movies; Theatre is only for music"
+        ],
+        answer: 0,
+        exp: "Theatre is the art/profession of producing plays, Cinema is making motion pictures/films, and Drama is a story acted out before an audience."
+      },
+      {
+        id: 17, lesson: 4, type: "Situational",
+        q: "A reporter writes a 100% true investigative story about typhoon survivors, but uses metaphors, imagery, and vivid storytelling like a novelist to move readers emotionally. What literary art is this?",
+        options: [
+          "Folklore",
+          "Poetry",
+          "Literary Journalism",
+          "Sculpture"
+        ],
+        answer: 2,
+        exp: "Literary journalism tells a true story (journalism) while using literary techniques like metaphors and allegories to affect readers' feelings."
+      },
+
+      // ---------------- LESSON 5 (18–21) ----------------
+      {
+        id: 18, lesson: 5, type: "Situational",
+        q: "You look at Robert Delaunay's 'Le Premier Disque,' which shows only concentric colored circles with zero reference to any person, animal, or real-world scene. How is it classified by subject?",
+        options: [
+          "Representational Art",
+          "Non-Representational (Non-Figurative) Art",
+          "Still Life",
+          "Portraiture"
+        ],
+        answer: 1,
+        exp: "Non-representational art depicts no real-world objects—only shapes, colors, lines, or invisible emotions."
+      },
+      {
+        id: 19, lesson: 5, type: "Identification",
+        q: "Which kind of subject depicts inanimate commonplace objects—like fruit, flowers, books, or vases—arranged in an artificial setting?",
+        options: ["Landscape", "Still Life", "Portraiture", "Fantasy"],
+        answer: 1,
+        exp: "Still life depicts mostly inanimate natural or man-made objects arranged in an artificial setting."
+      },
+      {
+        id: 20, lesson: 5, type: "Identification",
+        q: "How does 'Dream' differ from 'Fantasy' as kinds of art subjects in Lesson 5?",
+        options: [
+          "Dream = visions/images experienced during sleep; Fantasy = imagining improbable things with no basis in reality",
+          "Dream is always about nature; Fantasy is always about history",
+          "Fantasy only happens during sleep; Dream happens while awake",
+          "There is no difference between them"
+        ],
+        answer: 0,
+        exp: "Dream refers to successive visions, images, and feelings experienced during sleep; Fantasy means imagining improbable things with no basis in reality."
+      },
+      {
+        id: 21, lesson: 5, type: "Situational",
+        q: "An artist paints 'Napoleon Bonaparte Crossing the Alps.' Which of the 6 Sources of Subjects did the artist draw from?",
+        options: [
+          "Sacred Oriental Texts",
+          "History",
+          "Greek and Roman Mythology",
+          "Judeo-Christian Tradition"
+        ],
+        answer: 1,
+        exp: "Historical figures and events like Napoleon Crossing the Alps use History as the source of subject."
+      },
+
+      // ---------------- LESSON 6 (22–25) ----------------
+      {
+        id: 22, lesson: 6, type: "Identification",
+        q: "What is the correct order of the 4 procedures in Formal Art Criticism?",
+        options: [
+          "Judgment → Interpretation → Analysis → Description",
+          "Description → Analysis → Interpretation → Judgment",
+          "Analysis → Description → Judgment → Interpretation",
+          "Interpretation → Description → Analysis → Judgment"
+        ],
+        answer: 1,
+        exp: "The 4 procedures in Art Criticism follow D-A-I-J: Description, Analysis, Interpretation, and Judgment."
+      },
+      {
+        id: 23, lesson: 6, type: "Situational",
+        q: "While critiquing Henri Rousseau's 'The Sleeping Gypsy,' Carla notices there are no footprints in the sand and concludes the painting represents an uneasy dream rather than reality. Which step of Art Criticism is she doing?",
+        options: [
+          "Description",
+          "Analysis",
+          "Interpretation",
+          "Judgment"
+        ],
+        answer: 2,
+        exp: "Interpretation identifies the expressive qualities—the mood, meaning, or idea communicated by the artwork (like the dreamlike mood of The Sleeping Gypsy)."
+      },
+      {
+        id: 24, lesson: 6, type: "Situational",
+        q: "During a critique, Leo uses a Design Chart to explain how the bright stripes on a costume create 'Emphasis' and how limited brown and blue tones create 'Harmony.' Which step is Leo performing?",
+        options: [
+          "Description",
+          "Analysis",
+          "Interpretation",
+          "Judgment"
+        ],
+        answer: 1,
+        exp: "Analysis examines how the elements of art and principles of design are organized together (using a Design Chart) to see if the work has unity."
+      },
+      {
+        id: 25, lesson: 6, type: "Identification",
+        q: "Unlike Art Historians who gather outside biographical facts about an artist, what do Art Critics focus on?",
+        options: [
+          "Internal clues found within the artwork itself",
+          "Only the auction price of the painting",
+          "The artist's childhood diary",
+          "Impulsive personal likes and dislikes"
+        ],
+        answer: 0,
+        exp: "Art criticism is a reasoned mental activity directed at internal clues found in the artwork itself."
+      },
+
+      // ---------------- LESSON 7 (26–30) ----------------
+      {
+        id: 26, lesson: 7, type: "Identification",
+        q: "The word 'curator' comes from the Latin word 'cura.' What does 'cura' mean?",
+        options: ["To sell", "To care", "To carve", "To paint"],
+        answer: 1,
+        exp: "Curator comes from the Latin 'cura' (to care); curators care for collections, research artworks, and plan exhibitions."
+      },
+      {
+        id: 27, lesson: 7, type: "Situational",
+        q: "A hotel wants to buy paintings that match its lobby budget and style, and also wants to organize an 'open studio tour' so guests can meet local artists. Who should the hotel hire?",
+        options: [
+          "An Art Consultant",
+          "An Artisan",
+          "An Art Critic",
+          "A Sculptor"
+        ],
+        answer: 0,
+        exp: "Art consultants advise private collectors and businesses on buying art for a space/budget and commonly organize open studio tours."
+      },
+      {
+        id: 28, lesson: 7, type: "Identification",
+        q: "According to Lesson 7, which three countries are the largest global art markets (accounting for 83% of sales)?",
+        options: [
+          "France, Italy, and Spain",
+          "US (42%), China (21%), and UK (20%)",
+          "Japan, Philippines, and Germany",
+          "US, Canada, and Switzerland"
+        ],
+        answer: 1,
+        exp: "The US (42%), China (21%), and the UK (20%) are the top three global art markets, making up 83% of global sales."
+      },
+      {
+        id: 29, lesson: 7, type: "Identification",
+        q: "Which Philippine law institutionalized the Gawad sa Manlilikha ng Bayan (GAMABA) or National Living Treasures Award in April 1992?",
+        options: [
+          "Republic Act No. 7355",
+          "Executive Order No. 100",
+          "Republic Act No. 9003",
+          "SDG Target 11.4"
+        ],
+        answer: 0,
+        exp: "GAMABA was institutionalized through Republic Act No. 7355 in April 1992 and is administered by the NCCA."
+      },
+      {
+        id: 30, lesson: 7, type: "Situational",
+        q: "A master traditional weaver is nominated for GAMABA. Besides mastering her craft and passing skills to her community, for how many years must her traditional folk art have been in existence and documented?",
+        options: [
+          "At least 10 years",
+          "At least 25 years",
+          "At least 50 years",
+          "At least 100 years"
+        ],
+        answer: 2,
+        exp: "A GAMABA candidate must be engaged in a traditional/folk art that has been in existence and documented for at least 50 years."
+      },
+
+      // ---------------- LESSON 8 (31–35) ----------------
+      {
+        id: 31, lesson: 8, type: "Identification",
+        q: "In Lesson 8, what is the difference between Elements of Design and Principles of Design?",
+        options: [
+          "Elements = physical parts (Form); Principles = how those parts are arranged (Composition)",
+          "Elements = colors only; Principles = prices only",
+          "Elements = composition; Principles = physical parts",
+          "They are interchangeable terms"
+        ],
+        answer: 0,
+        exp: "Elements of design are the physical parts of an artwork (form), while principles of design are the ways those parts are arranged (composition)."
+      },
+      {
+        id: 32, lesson: 8, type: "Situational",
+        q: "In a painting, two characters stare directly into each other's eyes across a room. Even though no actual line is drawn between them, your eye automatically follows their gaze. What kind of line is this?",
+        options: [
+          "Contour line",
+          "Crosshatching",
+          "Psychic line",
+          "Gesture line"
+        ],
+        answer: 2,
+        exp: "A psychic line is an invisible line created when figures look at one another (or point), directing the viewer's gaze."
+      },
+      {
+        id: 33, lesson: 8, type: "Situational",
+        q: "Leonardo da Vinci placed the vanishing point of 'The Last Supper' directly behind the head of Jesus, with all orthogonal lines converging there. Which element of design is he using?",
+        options: [
+          "Impasto Texture",
+          "Linear Perspective",
+          "Complementary Color",
+          "Open Form"
+        ],
+        answer: 1,
+        exp: "Linear perspective uses a horizon line, orthogonal lines, and a vanishing point (placed behind Jesus in The Last Supper) to create depth."
+      },
+      {
+        id: 34, lesson: 8, type: "Identification",
+        q: "What Italian term means 'clear-dark'—using strong contrasts of light and shadow to make flat forms look three-dimensional, as seen on the face and hands of the Mona Lisa?",
+        options: ["Impasto", "Chiaroscuro", "Studiolo", "Gestalt"],
+        answer: 1,
+        exp: "Chiaroscuro (Italian: 'clear-dark') shifts light and shadow to create the illusion of 3D volume on a flat surface."
+      },
+      {
+        id: 35, lesson: 8, type: "Situational",
+        q: "Tourists take a photo making it look like their hands are holding up the giant Leaning Tower of Pisa by placing their hands close to the camera. Which Scale/Proportion technique is this?",
+        options: [
+          "Symmetrical balance",
+          "Forced perspective",
+          "Crosshatching",
+          "Monochromatic scheme"
+        ],
+        answer: 1,
+        exp: "Forced perspective distorts scale by juxtaposing near and far objects—making small things look huge or huge things look small."
+      },
+
+      // ---------------- LESSON 9 (36–40) ----------------
+      {
+        id: 36, lesson: 9, type: "Situational",
+        q: "You examine a 3100 B.C.E. clay tablet from southern Iraq with wedge-shaped marks recording worker beer rations, read top-to-bottom and right-to-left. Which period and writing system is this?",
+        options: [
+          "Early Civilizations — Cuneiform",
+          "Egyptian Art — Hieroglyphics",
+          "Prehistoric Art — Petroglyphs",
+          "Roman Art — Illuminated manuscript"
+        ],
+        answer: 0,
+        exp: "Cuneiform clay tablets (such as the Mesopotamian beer ration tablet) belong to the Art of Early Civilizations."
+      },
+      {
+        id: 37, lesson: 9, type: "Situational",
+        q: "An ancient tomb mural shows figures strictly in side-profile with zero perspective, uses only 6 colors, and draws the king twice as tall as everyone else to show his rank. Which period is this?",
+        options: ["Greek Art", "Egyptian Art", "Roman Art", "Modern Art"],
+        answer: 1,
+        exp: "Egyptian Art used side-profile figures, no perspective, a limited 6-color palette, and hierarchical scale where size reflects importance."
+      },
+      {
+        id: 38, lesson: 9, type: "Identification",
+        q: "Which ancient people called themselves 'miserable artists, but great engineers,' yet excelled uniquely in narrative reliefs and realistic portraiture (like 'Augustus of Prima Porta')?",
+        options: ["The Greeks", "The Egyptians", "The Romans", "The Sumerians"],
+        answer: 2,
+        exp: "The Romans saw themselves as 'miserable artists, but great engineers,' standing out from the Greeks in narrative reliefs and realistic portraits."
+      },
+      {
+        id: 39, lesson: 9, type: "Situational",
+        q: "Cordillera Igorot artist Jordan Mang-osan uses a magnifying glass and sunlight to burn portraits onto wooden boards—a prime example of unconventional media in which art period?",
+        options: [
+          "Prehistoric Art",
+          "Contemporary Art (1961–Present)",
+          "Greek Art",
+          "Early Civilizations"
+        ],
+        answer: 1,
+        exp: "Jordan Mang-osan's solar pyrography is featured in Lesson 9 under Contemporary Art (1961–Present) for its unconventional media."
+      },
+      {
+        id: 40, lesson: 9, type: "Identification",
+        q: "Which UN Sustainable Development Goal and target specifically call for protecting and safeguarding the world's cultural and natural heritage?",
+        options: [
+          "SDG #4, Target 4.7",
+          "SDG #5, Target 5.1",
+          "SDG #11, Target 11.4",
+          "SDG #3, Target 3.2"
+        ],
+        answer: 2,
+        exp: "SDG #11 (Sustainable Cities and Communities), Target 11.4 calls for strengthening efforts to protect cultural and natural heritage."
+      },
+
+      // ---------------- LESSON 10 (41–45) ----------------
+      {
+        id: 41, lesson: 10, type: "Identification",
+        q: "Which Greek philosopher's quote, 'Man is the measure of all things,' defines Renaissance Humanism in Lesson 10?",
+        options: ["Protagoras", "Plato", "Aristotle", "Socrates"],
+        answer: 0,
+        exp: "Renaissance Humanism is defined by Protagoras' statement 'Man is the measure of all things'—emphasizing human potential and the 'here and now.'"
+      },
+      {
+        id: 42, lesson: 10, type: "Situational",
+        q: "In 1905, art critic Louis Vauxcelles saw Henri Matisse and André Derain's paintings bursting with wild, unnatural colors straight from the tube and joked they were 'wild beasts' surrounding Donatello. Which movement got its name from this?",
+        options: ["Cubism", "Fauvism", "Impressionism", "Dadaism"],
+        answer: 1,
+        exp: "'Les Fauves' (French for 'wild beasts') coined by Louis Vauxcelles gave Fauvism its name."
+      },
+      {
+        id: 43, lesson: 10, type: "Identification",
+        q: "Which two artists developed Cubism—the first abstract style of modern art—around 1907 in Paris?",
+        options: [
+          "Claude Monet and Edgar Degas",
+          "Pablo Picasso and Georges Braque",
+          "Vincent van Gogh and Edvard Munch",
+          "Andy Warhol and Robert Rauschenberg"
+        ],
+        answer: 1,
+        exp: "Pablo Picasso and Georges Braque developed Cubism in Paris around 1907 as a 'new way of seeing' the modern age."
+      },
+      {
+        id: 44, lesson: 10, type: "Situational",
+        q: "An artist rejects rational reality to paint bizarre dream images straight from the unconscious mind ('psychic automatism'), inspired by Sigmund Freud—similar to Salvador Dalí and René Magritte. What movement is this?",
+        options: ["Dadaism", "Surrealism", "Naturalism", "Pop Art"],
+        answer: 1,
+        exp: "Surrealism (1920s Paris) explored the unconscious mind, dreams, 'surreality,' and Freud's psychoanalysis."
+      },
+      {
+        id: 45, lesson: 10, type: "Identification",
+        q: "Who coined the term 'POP' in 1954 to describe visual art inspired by popular culture, mass media, and advertising?",
+        options: [
+          "Andy Warhol",
+          "Lawrence Alloway",
+          "Louis Vauxcelles",
+          "André Breton"
+        ],
+        answer: 1,
+        exp: "British art critic Lawrence Alloway first coined the word 'POP' in 1954 (part of London's Independent Group)."
+      },
+
+      // ---------------- LESSON 11 (46–50) ----------------
+      {
+        id: 46, lesson: 11, type: "Situational",
+        q: "With your eyes closed, you instantly recognize that a single note is being played by a nylon-string guitar rather than a steel-string guitar or a trumpet. Which element of music tells them apart?",
+        options: ["Tempo", "Dynamics", "Timbre (Tone Color)", "Interval"],
+        answer: 2,
+        exp: "Timbre (tone color) is the unique sound quality of each instrument or human voice."
+      },
+      {
+        id: 47, lesson: 11, type: "Identification",
+        q: "In Lesson 11, which element of music refers to the number of instruments or voices performing together—making the music sound 'thin/sparse' (duet) or 'thick/dense' (orchestra)?",
+        options: ["Texture", "Tonality", "Form", "Rhythm"],
+        answer: 0,
+        exp: "Texture refers to the layers and number of instruments/voices creating thin/sparse or thick/dense sound."
+      },
+      {
+        id: 48, lesson: 11, type: "Situational",
+        q: "A music teacher asks students to compare European Classical music with Jazz and Indian Classical music. What is the main difference highlighted in Lesson 11?",
+        options: [
+          "European Classical values set renditions of melodies with little improvisation, while Jazz and Indian Classical heavily value improvisation",
+          "European Classical uses only electric synthesizers",
+          "Jazz never uses ensembles",
+          "Indian Classical is the newest genre in the world"
+        ],
+        answer: 0,
+        exp: "Lesson 11 contrasts European Classical music (set melodies, tradition) directly with Jazz and Indian Classical music (which value improvisation)."
+      },
+      {
+        id: 49, lesson: 11, type: "Identification",
+        q: "Which genre originated from Jamaican 'Ska' in the 1960s, uses high-pitched snares whose drum rolls don't end with a cymbal, and is widely known as a 'voice of the oppressed'?",
+        options: ["Hip Hop", "Reggae", "Country", "Latino"],
+        answer: 1,
+        exp: "Reggae grew out of Jamaican Ska in the 1960s, is instrumentation-based, and became internationally known as a voice of the oppressed."
+      },
+      {
+        id: 50, lesson: 11, type: "Situational",
+        q: "According to Lesson 11's section on Musical Criticism, when is OBJECTIVE criticism of music actually best made?",
+        options: [
+          "By comparing heavy metal against classical music to prove one is inferior",
+          "During the composition stage while the musician is still creating and revising the piece",
+          "Only by people who have never listened to music",
+          "By counting YouTube views"
+        ],
+        answer: 1,
+        exp: "Objective criticism happens during the composition stage to help the composer adjust rhythm, dynamics, or instruments; once finished, a listener's judgment is subjective."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & STORAGE HELPERS
+    // =========================================================================
+    const STORAGE_KEY = "art_app_l1_to_l11_mastery_v2";
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (_) {}
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (_) {}
+    }
+
+    let state = {
+      activeTab: "review",
+      reviewLesson: "all",
+      reviewSearch: "",
+      blurMeanings: false,
+
+      fcLesson: "all",
+      fcDeck: [...STUDY_CARDS],
+      fcIndex: 0,
+      fcFlipped: false,
+
+      quizMode: "practice",
+      quizQuestions: [...QUESTIONS_MASTER],
+      quizIndex: 0,
+      userAnswers: {},
+      flaggedIds: new Set(),
+      quizSubmitted: false,
+      resultFilter: "all"
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function lessonTheme(lesson) {
+      return LESSON_META[lesson] || LESSON_META[1];
+    }
+
+    // =========================================================================
+    // 4. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["review", "flashcards", "quiz"].forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove("hidden");
+          btn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.remove("text-slate-600");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+          btn.classList.add("text-slate-600");
+        }
+      });
+      if (tab === "review") renderReview();
+      if (tab === "flashcards") renderFlashcard();
+      if (tab === "quiz") renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. RENDER STUDY REVIEWER
+    // =========================================================================
+    function updateMasteryUI() {
+      const total = STUDY_CARDS.length;
+      const done = masteredIds.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("mastery-text").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("mastery-bar").style.width = `${pct}%`;
+    }
+
+    function renderReview() {
+      updateMasteryUI();
+      const container = document.getElementById("review-container");
+      const q = state.reviewSearch.trim().toLowerCase();
+
+      const filtered = STUDY_CARDS.filter((c) => {
+        const matchLesson = state.reviewLesson === "all" || String(c.lesson) === String(state.reviewLesson);
+        const matchQuery = !q ||
+          c.term.toLowerCase().includes(q) ||
+          c.meaning.toLowerCase().includes(q) ||
+          c.keywords.toLowerCase().includes(q) ||
+          c.example.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          `lesson ${c.lesson}`.includes(q);
+        return matchLesson && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-600">No study cards matched "${state.reviewSearch}".</p>
+            <p class="text-xs text-slate-400 mt-1">Try another keyword or switch back to All (1–11).</p>
+          </div>`;
+        return;
+      }
+
+      const lessonsToRender = state.reviewLesson === "all"
+        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        : [Number(state.reviewLesson)];
+      let html = "";
+
+      lessonsToRender.forEach((lNum) => {
+        const group = filtered.filter((c) => c.lesson === lNum);
+        if (!group.length) return;
+        const theme = lessonTheme(lNum);
+        const doneInGroup = group.filter((c) => masteredIds.has(c.id)).length;
+
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full ${theme.dot} shrink-0"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${theme.title}</h3>
+                <span class="text-xs font-semibold text-slate-400">(${group.length})</span>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full shrink-0">${doneInGroup}/${group.length} done</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${group.map((card) => {
+                const isDone = masteredIds.has(card.id);
+                return `
+                  <article class="bg-white rounded-2xl border ${isDone ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200"} p-4 sm:p-5 shadow-sm hover:shadow transition flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${theme.badge}">${card.category}</span>
+                        <button type="button" data-toggle-mastery="${card.id}" class="mastery-btn text-xs font-semibold px-2.5 py-1 rounded-lg border transition flex items-center gap-1 ${isDone ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-500 border-slate-200 hover:border-emerald-400 hover:text-emerald-700"}">
+                          <i data-lucide="${isDone ? "check-circle-2" : "circle"}" class="w-3.5 h-3.5"></i>
+                          <span>${isDone ? "Memorized" : "Check"}</span>
+                        </button>
+                      </div>
+
+                      <h4 class="text-base font-extrabold text-slate-900">${card.term}</h4>
+
+                      <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed ${state.blurMeanings ? "blur-meaning cursor-pointer" : ""}" title="${state.blurMeanings ? "Hover or tap to reveal" : ""}">
+                        ${card.meaning}
+                      </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs ${state.blurMeanings ? "blur-meaning cursor-pointer" : ""}">
+                      <div class="flex items-start gap-1.5">
+                        <span class="font-bold text-slate-500 shrink-0">Memory Hook:</span>
+                        <span class="font-semibold text-indigo-700">${card.keywords}</span>
+                      </div>
+                      <div class="flex items-start gap-1.5">
+                        <span class="font-bold text-slate-500 shrink-0">Key Facts:</span>
+                        <span class="text-slate-600">${card.example}</span>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+
+      container.querySelectorAll(".mastery-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-mastery");
+          if (masteredIds.has(id)) masteredIds.delete(id);
+          else masteredIds.add(id);
+          saveMastery();
+          renderReview();
+        });
+      });
+
+      if (state.blurMeanings) {
+        container.querySelectorAll(".blur-meaning").forEach((el) => {
+          el.addEventListener("click", () => el.classList.toggle("revealed"));
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. FLASHCARDS LOGIC
+    // =========================================================================
+    function buildFlashcardDeck(shuffle = false) {
+      let deck = STUDY_CARDS.filter((c) => state.fcLesson === "all" || String(c.lesson) === String(state.fcLesson));
+      if (shuffle) {
+        deck = [...deck];
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+      }
+      state.fcDeck = deck;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!state.fcDeck.length) return;
+      const card = state.fcDeck[state.fcIndex];
+      const theme = lessonTheme(card.lesson);
+      const isDone = masteredIds.has(card.id);
+
+      document.getElementById("fc-counter").textContent = `Card ${state.fcIndex + 1} of ${state.fcDeck.length}`;
+      const badge = document.getElementById("fc-lesson-badge");
+      badge.textContent = `Lesson ${card.lesson}`;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold border ${theme.badge}`;
+
+      document.getElementById("fc-front-cat").textContent = card.category;
+      document.getElementById("fc-front-term").textContent = card.term;
+      document.getElementById("fc-back-meaning").textContent = card.meaning;
+      document.getElementById("fc-back-keywords").textContent = card.keywords;
+      document.getElementById("fc-back-example").textContent = card.example;
+
+      const cardEl = document.getElementById("fc-card");
+      cardEl.classList.toggle("flipped", state.fcFlipped);
+
+      const knownBtn = document.getElementById("fc-mark-known");
+      const knownLabel = document.getElementById("fc-known-label");
+      if (isDone) {
+        knownBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-600 border border-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 flex items-center gap-1.5";
+        knownLabel.textContent = "Memorized";
+      } else {
+        knownBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 flex items-center gap-1.5";
+        knownLabel.textContent = "Mark Memorized";
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. 50-ITEM QUIZ LOGIC
+    // =========================================================================
+    function renderQuiz() {
+      const activePanel = document.getElementById("quiz-active-panel");
+      const resultsPanel = document.getElementById("quiz-results-panel");
+
+      if (state.quizSubmitted) {
+        activePanel.classList.add("hidden");
+        resultsPanel.classList.remove("hidden");
+        renderQuizResults();
+        return;
+      }
+
+      activePanel.classList.remove("hidden");
+      resultsPanel.classList.add("hidden");
+
+      const total = state.quizQuestions.length;
+      const q = state.quizQuestions[state.quizIndex];
+      const userAns = state.userAnswers[q.id];
+      const hasAnswered = userAns !== undefined;
+      const showImmediate = state.quizMode === "practice" && hasAnswered;
+      const theme = lessonTheme(q.lesson);
+
+      document.getElementById("q-number-badge").textContent = `Question ${state.quizIndex + 1} / ${total}`;
+      const lBadge = document.getElementById("q-lesson-badge");
+      lBadge.textContent = `Lesson ${q.lesson}`;
+      lBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full border ${theme.badge}`;
+
+      const tBadge = document.getElementById("q-type-badge");
+      tBadge.textContent = q.type;
+      tBadge.className = q.type === "Situational"
+        ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200"
+        : "text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200";
+
+      const isFlagged = state.flaggedIds.has(q.id);
+      const flagBtn = document.getElementById("btn-flag-q");
+      flagBtn.className = isFlagged
+        ? "text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-50 text-amber-700 flex items-center gap-1 transition"
+        : "text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 text-slate-500 hover:text-amber-600 hover:border-amber-300 flex items-center gap-1 transition";
+      document.getElementById("flag-label").textContent = isFlagged ? "Flagged" : "Flag";
+
+      document.getElementById("q-text").textContent = q.q;
+
+      const letters = ["A", "B", "C", "D"];
+      const optContainer = document.getElementById("q-options");
+      optContainer.innerHTML = q.options.map((opt, idx) => {
+        let cls = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+        let badgeCls = "bg-slate-100 text-slate-600";
+
+        if (showImmediate) {
+          if (idx === q.answer) {
+            cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+            badgeCls = "bg-emerald-600 text-white";
+          } else if (idx === userAns && idx !== q.answer) {
+            cls = "border-rose-500 bg-rose-50 text-rose-950";
+            badgeCls = "bg-rose-600 text-white";
+          } else {
+            cls = "border-slate-200 bg-slate-50/60 text-slate-400";
+          }
+        } else if (idx === userAns) {
+          cls = "border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold ring-1 ring-indigo-600";
+          badgeCls = "bg-indigo-600 text-white";
+        }
+
+        return `
+          <button type="button" data-opt-idx="${idx}" class="q-opt-btn w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3 ${cls}">
+            <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      optContainer.querySelectorAll(".q-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.quizMode === "practice" && state.userAnswers[q.id] !== undefined) return;
+          state.userAnswers[q.id] = Number(btn.getAttribute("data-opt-idx"));
+          renderQuiz();
+        });
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (showImmediate) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.className = isCorrect
+          ? "mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm leading-relaxed"
+          : "mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs sm:text-sm leading-relaxed";
+        fb.innerHTML = `<span class="font-extrabold">${isCorrect ? "Correct!" : "Incorrect."}</span> ${q.exp}`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("btn-q-prev").disabled = state.quizIndex === 0;
+      document.getElementById("btn-q-next").disabled = state.quizIndex === total - 1;
+
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById("q-answered-count").textContent = `${answeredCount} / ${total} Answered`;
+      document.getElementById("q-progress-bar").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      const grid = document.getElementById("q-nav-grid");
+      grid.innerHTML = state.quizQuestions.map((item, idx) => {
+        const ans = state.userAnswers[item.id];
+        const flagged = state.flaggedIds.has(item.id);
+        let btnStyle = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+
+        if (idx === state.quizIndex) {
+          btnStyle = "bg-indigo-600 text-white shadow-sm";
+        } else if (ans !== undefined) {
+          if (state.quizMode === "practice") {
+            btnStyle = ans === item.answer ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+          } else {
+            btnStyle = "bg-slate-300 text-slate-900";
+          }
+        }
+
+        const flagRing = flagged ? "ring-2 ring-amber-400" : "";
+        return `<button type="button" data-jump-idx="${idx}" class="nav-q-btn h-8 rounded-lg text-xs font-bold transition ${btnStyle} ${flagRing}">${idx + 1}</button>`;
+      }).join("");
+
+      grid.querySelectorAll(".nav-q-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.quizIndex = Number(b.getAttribute("data-jump-idx"));
+          renderQuiz();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderQuizResults() {
+      const qs = state.quizQuestions;
+      const total = qs.length;
+      let correct = 0;
+
+      const stats = {
+        Identification: { right: 0, total: 0 },
+        Situational: { right: 0, total: 0 }
+      };
+      for (let i = 1; i <= 11; i++) stats[i] = { right: 0, total: 0 };
+
+      qs.forEach((q) => {
+        stats[q.lesson].total++;
+        stats[q.type].total++;
+        if (state.userAnswers[q.id] === q.answer) {
+          correct++;
+          stats[q.lesson].right++;
+          stats[q.type].right++;
+        }
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById("res-score").textContent = `${correct} / ${total} (${pct}%)`;
+
+      const badge = document.getElementById("res-badge");
+      const msg = document.getElementById("res-message");
+      if (pct >= 85) {
+        badge.textContent = "Exam Ready!";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 mb-2";
+        msg.textContent = "Great job mastering all 11 lessons! You're ready for the exam.";
+      } else if (pct >= 65) {
+        badge.textContent = "Good Progress";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700 mb-2";
+        msg.textContent = "Solid score. Click 'Wrong Only' below to review missed lessons and retake.";
+      } else {
+        badge.textContent = "Keep Reviewing";
+        badge.className = "inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-rose-700 mb-2";
+        msg.textContent = "Check which lessons scored lowest below, review those short cards, and try again.";
+      }
+
+      const breakdownItems = [];
+      for (let i = 1; i <= 11; i++) {
+        breakdownItems.push({ label: `Lesson ${i}`, val: `${stats[i].right}/${stats[i].total}`, color: "text-slate-700 bg-slate-100" });
+      }
+      breakdownItems.push({ label: "Identification", val: `${stats.Identification.right}/${stats.Identification.total}`, color: "text-sky-700 bg-sky-50" });
+      breakdownItems.push({ label: "Situational", val: `${stats.Situational.right}/${stats.Situational.total}`, color: "text-amber-700 bg-amber-50" });
+
+      document.getElementById("res-breakdown").innerHTML = breakdownItems.map((b) => `
+        <div class="rounded-xl p-2.5 ${b.color} text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">${b.label}</div>
+          <div class="text-sm sm:text-base font-extrabold mt-0.5">${b.val}</div>
+        </div>
+      `).join("");
+
+      const letters = ["A", "B", "C", "D"];
+      const listEl = document.getElementById("res-answer-list");
+      const filteredQs = qs.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+        const isRight = state.userAnswers[q.id] === q.answer;
+        if (state.resultFilter === "wrong") return !isRight;
+        if (state.resultFilter === "correct") return isRight;
+        return true;
+      });
+
+      if (!filteredQs.length) {
+        listEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No questions in this filter.</p>`;
+      } else {
+        listEl.innerHTML = filteredQs.map(({ q, idx }) => {
+          const userAns = state.userAnswers[q.id];
+          const isRight = userAns === q.answer;
+          return `
+            <div class="p-4 rounded-xl border ${isRight ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-extrabold text-slate-700">#${idx + 1} &bull; Lesson ${q.lesson} (${q.type})</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isRight ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                  ${isRight ? "Correct" : userAns === undefined ? "Unanswered" : "Wrong"}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-2">${q.q}</p>
+              <div class="text-xs space-y-1">
+                ${!isRight && userAns !== undefined ? `<div class="text-rose-700"><span class="font-bold">Your Answer:</span> ${letters[userAns]}. ${q.options[userAns]}</div>` : ""}
+                <div class="text-emerald-800"><span class="font-bold">Correct Answer:</span> ${letters[q.answer]}. ${q.options[q.answer]}</div>
+                <div class="text-slate-600 pt-1">${q.exp}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      lucide.createIcons();
+    }
+
+    function resetQuiz(shuffle = false) {
+      let arr = [...QUESTIONS_MASTER];
+      if (shuffle) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      state.quizQuestions = arr;
+      state.quizIndex = 0;
+      state.userAnswers = {};
+      state.flaggedIds = new Set();
+      state.quizSubmitted = false;
+      state.resultFilter = "all";
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("tab-review").addEventListener("click", () => switchTab("review"));
+    document.getElementById("tab-flashcards").addEventListener("click", () => switchTab("flashcards"));
+    document.getElementById("tab-quiz").addEventListener("click", () => switchTab("quiz"));
+    document.getElementById("btn-go-quiz").addEventListener("click", () => switchTab("quiz"));
+
+    document.querySelectorAll(".lesson-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.reviewLesson = btn.getAttribute("data-lesson");
+        document.querySelectorAll(".lesson-filter-btn").forEach((b) => {
+          b.classList.remove("bg-slate-900", "text-white", "ring-2", "ring-offset-1", "ring-slate-900");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+        btn.classList.add("bg-slate-900", "text-white", "ring-2", "ring-offset-1", "ring-slate-900");
+        renderReview();
+      });
+    });
+
+    document.getElementById("review-search").addEventListener("input", (e) => {
+      state.reviewSearch = e.target.value;
+      renderReview();
+    });
+
+    document.getElementById("toggle-hide-meanings").addEventListener("click", (e) => {
+      state.blurMeanings = !state.blurMeanings;
+      const btn = e.currentTarget;
+      btn.classList.toggle("bg-indigo-600", state.blurMeanings);
+      btn.classList.toggle("text-white", state.blurMeanings);
+      btn.classList.toggle("border-indigo-600", state.blurMeanings);
+      renderReview();
+      showToast(state.blurMeanings ? "Self-Test Blur ON — hover or tap cards to reveal" : "Self-Test Blur OFF");
+    });
+
+    document.getElementById("btn-reset-mastery").addEventListener("click", () => {
+      masteredIds.clear();
+      saveMastery();
+      renderReview();
+      showToast("Memorized progress cleared");
+    });
+
+    document.getElementById("fc-lesson-select").addEventListener("change", (e) => {
+      state.fcLesson = e.target.value;
+      buildFlashcardDeck(false);
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      buildFlashcardDeck(true);
+      showToast("Flashcards shuffled");
+    });
+    document.getElementById("fc-card").addEventListener("click", () => {
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById("fc-mark-known").addEventListener("click", () => {
+      const card = state.fcDeck[state.fcIndex];
+      if (!card) return;
+      if (masteredIds.has(card.id)) masteredIds.delete(card.id);
+      else masteredIds.add(card.id);
+      saveMastery();
+      updateMasteryUI();
+      renderFlashcard();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "flashcards") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      } else if (e.code === "ArrowRight") {
+        state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      } else if (e.code === "ArrowLeft") {
+        state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      }
+    });
+
+    document.getElementById("mode-practice").addEventListener("click", () => {
+      state.quizMode = "practice";
+      document.getElementById("mode-practice").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition";
+      document.getElementById("mode-exam").className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      renderQuiz();
+      showToast("Instant Feedback Mode active");
+    });
+
+    document.getElementById("mode-exam").addEventListener("click", () => {
+      state.quizMode = "exam";
+      document.getElementById("mode-exam").className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition";
+      document.getElementById("mode-practice").className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      renderQuiz();
+      showToast("Exam Mode active — answers scored on Submit");
+    });
+
+    document.getElementById("btn-shuffle-quiz").addEventListener("click", () => {
+      resetQuiz(true);
+      showToast("50 questions shuffled!");
+    });
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      resetQuiz(false);
+      showToast("Exam restarted");
+    });
+    document.getElementById("btn-q-prev").addEventListener("click", () => {
+      if (state.quizIndex > 0) {
+        state.quizIndex--;
+        renderQuiz();
+      }
+    });
+    document.getElementById("btn-q-next").addEventListener("click", () => {
+      if (state.quizIndex < state.quizQuestions.length - 1) {
+        state.quizIndex++;
+        renderQuiz();
+      }
+    });
+    document.getElementById("btn-flag-q").addEventListener("click", () => {
+      const q = state.quizQuestions[state.quizIndex];
+      if (state.flaggedIds.has(q.id)) state.flaggedIds.delete(q.id);
+      else state.flaggedIds.add(q.id);
+      renderQuiz();
+    });
+    document.getElementById("btn-submit-exam").addEventListener("click", () => {
+      state.quizSubmitted = true;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-retake-exam").addEventListener("click", () => {
+      resetQuiz(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("btn-back-to-review").addEventListener("click", () => switchTab("review"));
+
+    document.querySelectorAll(".res-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.resultFilter = btn.getAttribute("data-rfilter");
+        document.querySelectorAll(".res-filter-btn").forEach((b) => b.classList.remove("ring-2", "ring-slate-900"));
+        btn.classList.add("ring-2", "ring-slate-900");
+        renderQuizResults();
+      });
+    });
+
+    // Initial render
+    renderReview();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
